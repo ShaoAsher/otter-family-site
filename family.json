@@ -20,7 +20,7 @@
       "page": "https://github.com/ShaoAsher/otter-family-site/releases/tag/{app}-v{version}"
     },
     "libraryVersion": "3.1.0",
-    "libraryBuild": "25",
+    "libraryBuild": "26",
     "library": "https://otter.oss-cn-beijing.aliyuncs.com/library/"
   },
   "apps": {
@@ -39,9 +39,9 @@
         "#E89B0C",
         "#FFD66B"
       ],
-      "latest": "3.2.1",
+      "latest": "3.2.2",
       "download": {
-        "version": "3.2.1",
+        "version": "3.2.2",
         "files": {
           "macos": "OtterGit-macos-arm64.dmg",
           "macos_zip": "OtterGit-macos-arm64.zip",
@@ -50,6 +50,12 @@
         }
       },
       "changelog": [
+        {
+          "version": "3.2.2",
+          "date": "2026-12-01",
+          "zh": "修复 macOS「跟随系统」主题在浅色模式下误显暗夜的问题；全面打磨交互与细节（CommitBox 字数计数/前缀胶囊/选项标签、历史行悬停复制哈希、设置可视化主题预览与 Esc 关闭、面板平滑过渡与状态栏提示优化）。",
+          "en": "Fixed macOS Follow-System theme showing dark mode in light appearance; refined UI/UX across panes (CommitBox subject counter, prefix chips & option pills, history hover short-hash copy, visual theme preview cards, Esc-to-close settings, and smoother panel transitions)."
+        },
         {
           "version": "3.2.1",
           "date": "2026-11-22",
