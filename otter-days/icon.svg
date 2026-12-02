@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512" fill="none">
+  <defs>
+    <linearGradient id="disc" x1="80" y1="60" x2="440" y2="460" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#F472B6"/>
+      <stop offset="1" stop-color="#FDBA74"/>
+    </linearGradient>
+  </defs>
+  <rect width="512" height="512" rx="115" fill="url(#disc)"/>
+  <!-- calendar fold -->
+  <rect x="148" y="156" width="216" height="200" rx="28" fill="#0B0A14" fill-opacity=".22"/>
+  <rect x="148" y="156" width="216" height="56" rx="28" fill="#0B0A14" fill-opacity=".35"/>
+  <circle cx="198" cy="184" r="10" fill="#F4F2FA" fill-opacity=".9"/>
+  <circle cx="314" cy="184" r="10" fill="#F4F2FA" fill-opacity=".9"/>
+  <rect x="178" y="240" width="48" height="36" rx="8" fill="#F4F2FA" fill-opacity=".85"/>
+  <rect x="236" y="240" width="48" height="36" rx="8" fill="#F4F2FA" fill-opacity=".55"/>
+  <rect x="294" y="240" width="48" height="36" rx="8" fill="#F4F2FA" fill-opacity=".35"/>
+  <rect x="178" y="290" width="48" height="36" rx="8" fill="#F4F2FA" fill-opacity=".45"/>
+  <rect x="236" y="290" width="48" height="36" rx="8" fill="#6EE7A8"/>
+  <!-- map pin glow -->
+  <circle cx="360" cy="340" r="36" fill="#6EE7A8" fill-opacity=".25"/>
+  <circle cx="360" cy="340" r="16" fill="#6EE7A8"/>
+  <circle cx="360" cy="340" r="6" fill="#0B0A14" fill-opacity=".45"/>
+</svg>

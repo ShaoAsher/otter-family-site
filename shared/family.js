@@ -81,7 +81,7 @@
     $$("[data-media-poster]").forEach(function (el) {
       el.poster = absMedia(el.dataset.mediaPoster, base);
     });
-    $$("video source[data-media]").forEach(function (s) { s.parentNode.load(); });
+    // 不主动 load()：preload=none 时保留 poster，避免未播放就露出片头第一帧
   }
   if (scriptApp) media(MEDIA, SHOTS);
 

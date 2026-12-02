@@ -293,12 +293,42 @@
 
   /* ── 短片章节 ── */
   var video = $("#promo");
+  var filmWrap = $("#promo-wrap");
+  var filmCover = $("#promo-cover");
+  function showFilmPlaying() {
+    if (filmWrap) filmWrap.classList.add("is-playing");
+  }
+  function showFilmCover() {
+    if (filmWrap && video.paused && video.currentTime < 0.15) filmWrap.classList.remove("is-playing");
+  }
+  function playAt(t) {
+    showFilmPlaying();
+    video.preload = "auto";
+    function go() {
+      try { video.currentTime = t; } catch (err) {}
+      video.play().catch(function () {});
+    }
+    if (video.readyState >= 1) go();
+    else {
+      video.addEventListener("loadedmetadata", function once() {
+        video.removeEventListener("loadedmetadata", once);
+        go();
+      });
+      video.load();
+    }
+  }
+  if (filmCover) {
+    filmCover.addEventListener("click", function () {
+      playAt(0);
+    });
+  }
+  video.addEventListener("play", showFilmPlaying);
+  video.addEventListener("pause", showFilmCover);
+  video.addEventListener("ended", showFilmCover);
   $$(".chapters a").forEach(function (a) {
     a.addEventListener("click", function (e) {
       e.preventDefault();
-      video.preload = "auto";
-      video.currentTime = +a.dataset.t;
-      video.play().catch(function () {});
+      playAt(+a.dataset.t);
       video.scrollIntoView({ behavior: reduced ? "auto" : "smooth", block: "center" });
     });
   });

@@ -193,8 +193,8 @@ def promo(video=None, subtitle=None, poster=None):
     with tempfile.TemporaryDirectory() as stage:
         run(
             "ffmpeg", "-loglevel", "error", "-y", "-i", video,
-            "-c:v", "libx264", "-preset", "slow", "-crf", "26",
-            "-pix_fmt", "yuv420p", "-c:a", "aac", "-b:a", "128k",
+            "-c:v", "libx264", "-preset", "slow", "-crf", "18",
+            "-pix_fmt", "yuv420p", "-c:a", "aac", "-b:a", "192k",
             "-movflags", "+faststart", Path(stage) / "promo.mp4",
         )
         commit(stage, "promo", f"source={video.name}")
