@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "updated": "2026-11-28",
+  "updated": "2026-12-02",
   "family": {
     "name": "水獭家族",
     "en": "Otter Family",
@@ -20,7 +20,7 @@
       "page": "https://github.com/ShaoAsher/otter-family-site/releases/tag/{app}-v{version}"
     },
     "libraryVersion": "3.1.0",
-    "libraryBuild": "26",
+    "libraryBuild": "27",
     "library": "https://otter.oss-cn-beijing.aliyuncs.com/library/"
   },
   "apps": {
@@ -39,9 +39,9 @@
         "#E89B0C",
         "#FFD66B"
       ],
-      "latest": "3.2.2",
+      "latest": "3.2.3",
       "download": {
-        "version": "3.2.2",
+        "version": "3.2.3",
         "files": {
           "macos": "OtterGit-macos-arm64.dmg",
           "macos_zip": "OtterGit-macos-arm64.zip",
@@ -50,6 +50,12 @@
         }
       },
       "changelog": [
+        {
+          "version": "3.2.3",
+          "date": "2026-12-03",
+          "zh": "同步水獭家族 54 套写实手绘风 V2 表情静帧（离线与加载兜底与新版动图视觉一致）。",
+          "en": "Synced 54 upgraded painterly V2 otter expression stills for consistent offline and loading fallbacks."
+        },
         {
           "version": "3.2.2",
           "date": "2026-12-01",
@@ -252,6 +258,12 @@
         }
       },
       "changelog": [
+        {
+          "version": "3.2.2",
+          "date": "2026-12-03",
+          "zh": "同步水獭家族 54 套写实手绘风 V2 表情静帧（离线与加载兜底与新版动图视觉一致）。",
+          "en": "Synced 54 upgraded painterly V2 otter expression stills for consistent offline and loading fallbacks."
+        },
         {
           "version": "3.2.1",
           "date": "2026-11-22",
