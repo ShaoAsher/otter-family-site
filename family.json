@@ -247,9 +247,9 @@
         "#FA5A1E",
         "#FFB04A"
       ],
-      "latest": "3.2.1",
+      "latest": "3.2.2",
       "download": {
-        "version": "3.2.1",
+        "version": "3.2.2",
         "files": {
           "macos": "OtterTools-macos-arm64.dmg",
           "macos_zip": "OtterTools-macos-arm64.zip",
