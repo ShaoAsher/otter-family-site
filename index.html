@@ -59,12 +59,13 @@
     :focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; border-radius: 8px; }
     .wrap { width: min(var(--wrap), calc(100% - 48px)); margin: 0 auto; }
 
-    /* ── 建筑级发丝网格底纹（取代发糊霓虹光团） ── */
+    /* ── 动态反应式环境光与星座网格 ── */
+    #ambient { position: fixed; inset: 0; width: 100%; height: 100%; z-index: -2; pointer-events: none; }
     .grid-bg {
       position: fixed; inset: 0; z-index: -1; pointer-events: none;
       background-image:
-        linear-gradient(to right, rgba(255, 255, 255, .026) 1px, transparent 1px),
-        linear-gradient(to bottom, rgba(255, 255, 255, .026) 1px, transparent 1px);
+        linear-gradient(to right, rgba(255, 255, 255, .024) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(255, 255, 255, .024) 1px, transparent 1px);
       background-size: 64px 64px;
       -webkit-mask-image: radial-gradient(ellipse 80% 65% at 50% 18%, #000 30%, transparent 100%);
       mask-image: radial-gradient(ellipse 80% 65% at 50% 18%, #000 30%, transparent 100%);
@@ -148,13 +149,15 @@
     .hero-acts { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 22px; }
     .hero-note { margin-top: 14px; font-size: 12.5px; color: var(--mute); }
 
-    /* 右侧实机舞台 + 活体小獭向导 */
+    /* 右侧实机舞台 + 3D 视差 + 活体小獭向导 */
     .stage-shell {
+      --rx: 0deg; --ry: 0deg;
       position: relative; isolation: isolate;
       border-radius: var(--r-lg); background: var(--surface);
-      border: 1px solid color-mix(in srgb, var(--active) 28%, var(--line));
+      border: 1px solid color-mix(in srgb, var(--active) 32%, var(--line));
       overflow: hidden;
-      transition: border-color 220ms var(--ease);
+      transform: perspective(1200px) rotateX(var(--rx)) rotateY(var(--ry));
+      transition: border-color 220ms var(--ease), transform 220ms var(--ease);
     }
     .stage-head {
       display: flex; align-items: center; justify-content: space-between; gap: 12px;
@@ -314,6 +317,7 @@
 </head>
 
 <body>
+  <canvas id="ambient" aria-hidden="true"></canvas>
   <div class="grid-bg" aria-hidden="true"></div>
 
   <header class="nav" id="nav">
@@ -358,7 +362,7 @@
             <div class="stage-dots" aria-hidden="true"><b></b><b></b><b></b></div>
           </div>
           <div class="stage-view">
-            <img id="stage-img" src="https://otter.oss-cn-beijing.aliyuncs.com/library/otter-link/shots/night-stage.webp" alt="产品实机界面预览" width="1180" height="760" />
+            <img id="stage-img" src="https://otter.oss-cn-beijing.aliyuncs.com/library/otter-link/shots/night-stage.webp?v=3" alt="产品实机界面预览" width="1180" height="760" />
           </div>
           <button type="button" class="otter-host" id="otter-host" aria-label="戳一下小獭">
             <img id="host-face" src="https://otter.oss-cn-beijing.aliyuncs.com/library/expr/still/270/calm.webp" alt="小獭" width="44" height="44" />
@@ -385,7 +389,7 @@
         <div class="members">
           <article class="member m-lk" id="otterlink" data-app="otterlink">
             <div class="m-shot">
-              <img src="https://otter.oss-cn-beijing.aliyuncs.com/library/otter-link/shots/night-stage.webp" alt="水獭连接界面" loading="lazy" />
+              <img src="https://otter.oss-cn-beijing.aliyuncs.com/library/otter-link/shots/night-stage.webp?v=3" alt="水獭连接界面" loading="lazy" />
               <span class="tag-from">你从这里来</span>
             </div>
             <div class="m-body">
@@ -631,8 +635,9 @@
       var APPS = {
         otterlink: {
           color: "var(--lk)",
+          rgb: [47, 211, 154],
           head: "OTTERLINK · 连接主舞台",
-          shot: "https://otter.oss-cn-beijing.aliyuncs.com/library/otter-link/shots/night-stage.webp",
+          shot: "https://otter.oss-cn-beijing.aliyuncs.com/library/otter-link/shots/night-stage.webp?v=3",
           alt: "水獭连接主舞台截图",
           visit: "otter-link/",
           visitText: "进入水獭连接官网",
@@ -648,6 +653,7 @@
         },
         ottergit: {
           color: "var(--git)",
+          rgb: [255, 194, 61],
           head: "OTTERGIT · 提交图谱",
           shot: "https://otter.oss-cn-beijing.aliyuncs.com/library/otter-git/shots/history-dark.webp",
           alt: "水獭 Git 历史图谱截图",
@@ -665,6 +671,7 @@
         },
         ottertools: {
           color: "var(--tl)",
+          rgb: [255, 138, 61],
           head: "OTTERTOOLS · 动态水面首页",
           shot: "https://otter.oss-cn-beijing.aliyuncs.com/library/otter-tools/shots/home-dark.webp",
           alt: "水獭工具水面首页截图",
@@ -682,6 +689,7 @@
         },
         gametime: {
           color: "var(--gt)",
+          rgb: [60, 207, 240],
           head: "GAMETIME · 游戏时光",
           shot: "https://otter.oss-cn-beijing.aliyuncs.com/library/otter-gametime/shots/home.webp",
           alt: "水獭游时移动端首页截图",
@@ -704,6 +712,61 @@
       var currentKey = "otterlink";
       var pokeIndex = 0;
 
+      /* 反应式环境光 Canvas */
+      var cv = document.getElementById("ambient");
+      var cx = cv ? cv.getContext("2d") : null;
+      var W = 0, H = 0, clock = 0, last = 0;
+      var curRgb = [47, 211, 154];
+      var targetRgb = [47, 211, 154];
+      function resizeCv() {
+        if (!cv) return;
+        W = cv.width = window.innerWidth;
+        H = cv.height = window.innerHeight;
+      }
+      function drawCv() {
+        if (!cx) return;
+        for (var i = 0; i < 3; i++) curRgb[i] += (targetRgb[i] - curRgb[i]) * 0.05;
+        cx.fillStyle = "#0c0b12";
+        cx.fillRect(0, 0, W, H);
+        var R = Math.max(W, H) * 0.52;
+        var px = W * (0.68 + 0.08 * Math.sin(clock * 0.25));
+        var py = H * (0.28 + 0.06 * Math.cos(clock * 0.2));
+        var g = cx.createRadialGradient(px, py, 0, px, py, R);
+        g.addColorStop(0, "rgba(" + (curRgb[0] | 0) + "," + (curRgb[1] | 0) + "," + (curRgb[2] | 0) + ",0.16)");
+        g.addColorStop(1, "rgba(0,0,0,0)");
+        cx.fillStyle = g;
+        cx.fillRect(0, 0, W, H);
+      }
+      function tickCv(ts) {
+        if (!last) last = ts;
+        clock += Math.min(0.05, (ts - last) / 1000);
+        last = ts;
+        drawCv();
+        requestAnimationFrame(tickCv);
+      }
+      if (cv && cx) {
+        resizeCv();
+        window.addEventListener("resize", resizeCv, { passive: true });
+        if (reduceMotion) drawCv();
+        else requestAnimationFrame(tickCv);
+      }
+
+      /* 舞台 3D 视差倾斜 */
+      var stageShell = document.getElementById("stage-shell");
+      if (stageShell && !reduceMotion) {
+        stageShell.addEventListener("mousemove", function (e) {
+          var r = stageShell.getBoundingClientRect();
+          var dx = (e.clientX - r.left) / r.width - 0.5;
+          var dy = (e.clientY - r.top) / r.height - 0.5;
+          stageShell.style.setProperty("--rx", (-dy * 4).toFixed(2) + "deg");
+          stageShell.style.setProperty("--ry", (dx * 5).toFixed(2) + "deg");
+        });
+        stageShell.addEventListener("mouseleave", function () {
+          stageShell.style.setProperty("--rx", "0deg");
+          stageShell.style.setProperty("--ry", "0deg");
+        });
+      }
+
       var stageTitle = document.getElementById("stage-title");
       var stageImg = document.getElementById("stage-img");
       var heroVisit = document.getElementById("hero-visit");
@@ -717,6 +780,7 @@
         if (!data) return;
         currentKey = key;
         pokeIndex = 0;
+        if (data.rgb) targetRgb = data.rgb;
         document.documentElement.style.setProperty("--active", data.color);
         document.querySelectorAll(".dock-btn").forEach(function (b) {
           b.classList.toggle("on", b.dataset.pick === key);

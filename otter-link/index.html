@@ -6,10 +6,10 @@
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>水獭连接 OtterLink｜个人网络代理与安全隧道控制台 · macOS / iOS</title>
   <meta name="description"
-    content="水獭连接（OtterLink）：内置 sing-box 内核的 macOS 与 iOS 个人网络代理与安全隧道控制台。一键连通、双栈 TUN 防泄漏、多协议订阅、小獭 AI 实查实改先确认。配置与日志优先留在本地。" />
-  <meta name="theme-color" content="#0C0B12" />
+    content="水獭连接（OtterLink）：内置 sing-box 内核的 macOS 与 iOS 个人网络代理与安全隧道控制台。一键连通、双栈 TUN 防泄漏、271 国旗节点测速、小獭 AI 实查实改先确认。配置与日志留在本地。" />
+  <meta name="theme-color" content="#0B0A12" />
   <meta property="og:title" content="水獭连接 OtterLink · 一键连通，网络交给我看着" />
-  <meta property="og:description" content="内置 sing-box 内核开箱即用，支持节点测速、智能分流、双栈 TUN 防泄漏与小獭 AI 诊断。" />
+  <meta property="og:description" content="内置 sing-box 内核开箱即用，实时加密隧道、智能分流演练与小獭 AI 诊断。" />
   <meta property="og:image" content="https://otter.oss-cn-beijing.aliyuncs.com/library/otter-link/og.jpg" />
   <meta property="og:url" content="https://otter.appshaw.cn/otter-link/" />
   <meta property="og:type" content="website" />
@@ -20,18 +20,21 @@
   <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Noto+Sans+SC:wght@400;500;600;700&family=Sora:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --bg: #0c0b12;
+      --bg: #0b0a12;
       --surface: #13111c;
       --surface-2: #191625;
-      --line: rgba(255, 255, 255, .08);
-      --line-hi: rgba(255, 255, 255, .16);
+      --line: rgba(255, 255, 255, .085);
+      --line-hi: rgba(255, 255, 255, .17);
       --ink: #f4f2f8;
       --body: #b8b3c7;
-      --mute: #7f7a92;
+      --mute: #858099;
       --mint: #2fd39a;
       --mint-2: #0b8f6a;
       --mint-soft: rgba(47, 211, 154, .14);
       --on-mint: #042117;
+      --cool: #5b8cff;
+      --warn: #ffc069;
+      --coral: #ff7a6b;
       --r: 14px;
       --r-lg: 22px;
       --wrap: 1160px;
@@ -55,28 +58,21 @@
     }
     img { display: block; max-width: 100%; height: auto; }
     a { color: inherit; text-decoration: none; }
-    button { font: inherit; color: inherit; background: none; border: 0; cursor: pointer; }
+    button, input { font: inherit; color: inherit; }
+    button { background: none; border: 0; cursor: pointer; }
     :focus-visible { outline: 2px solid var(--mint); outline-offset: 3px; border-radius: 8px; }
     .wrap { width: min(var(--wrap), calc(100% - 48px)); margin: 0 auto; }
 
-    .grid-bg {
-      position: fixed; inset: 0; z-index: -1; pointer-events: none;
-      background-image:
-        linear-gradient(to right, rgba(255, 255, 255, .026) 1px, transparent 1px),
-        linear-gradient(to bottom, rgba(255, 255, 255, .026) 1px, transparent 1px);
-      background-size: 64px 64px;
-      -webkit-mask-image: radial-gradient(ellipse 80% 65% at 50% 18%, #000 30%, transparent 100%);
-      mask-image: radial-gradient(ellipse 80% 65% at 50% 18%, #000 30%, transparent 100%);
-    }
+    #ambient { position: fixed; inset: 0; width: 100%; height: 100%; z-index: -1; pointer-events: none; }
 
-    /* 导航 */
+    /* 顶栏 */
     .nav {
       position: sticky; top: 0; z-index: 40; isolation: isolate;
       border-bottom: 1px solid transparent;
       transition: background-color 200ms var(--ease), border-color 200ms var(--ease);
     }
     .nav.solid {
-      background: rgba(12, 11, 18, .82);
+      background: rgba(11, 10, 18, .82);
       border-color: var(--line);
       backdrop-filter: blur(18px) saturate(1.3);
       -webkit-backdrop-filter: blur(18px) saturate(1.3);
@@ -92,7 +88,6 @@
     }
     @media (hover: hover) { .nav-links a:not(.btn):hover { color: var(--ink); background: var(--surface-2); } }
 
-    /* 按钮 */
     .btn {
       display: inline-flex; align-items: center; justify-content: center; gap: 8px;
       min-height: 42px; padding: 0 18px; border-radius: 999px;
@@ -103,17 +98,12 @@
     .btn:active { transform: scale(.96); }
     @media (hover: hover) { .btn:hover { background: var(--surface-2); border-color: rgba(255, 255, 255, .28); } }
     .btn-sm { min-height: 36px; padding: 0 14px; font-size: 13px; }
-    .btn-mint {
-      border-color: transparent;
-      background: var(--mint);
-      color: var(--on-mint);
-    }
-    @media (hover: hover) { .btn-mint:hover { background: var(--mint); filter: brightness(1.08); } }
+    .btn-mint { border-color: transparent; background: var(--mint); color: var(--on-mint); }
+    @media (hover: hover) { .btn-mint:hover { background: var(--mint); filter: brightness(1.06); } }
     .btn[aria-disabled="true"] { color: var(--mute); border-color: var(--line); cursor: default; }
-    .btn[aria-disabled="true"]:active { transform: none; }
 
     /* 首屏 */
-    .hero { padding: 52px 0 56px; text-align: center; }
+    .hero { padding: 52px 0 64px; text-align: center; }
     .badge {
       display: inline-flex; align-items: center; gap: 8px;
       padding: 6px 14px; border-radius: 999px; border: 1px solid var(--line-hi);
@@ -124,82 +114,127 @@
       margin: 18px auto 0; max-width: 780px; color: var(--ink); font-family: var(--display);
       font-size: clamp(34px, 5.2vw, 54px); line-height: 1.14; letter-spacing: -.025em; font-weight: 700;
     }
-    .hero .lead { max-width: 620px; margin: 16px auto 0; font-size: 16.5px; color: var(--body); }
+    .hero .lead { max-width: 630px; margin: 16px auto 0; font-size: 16.5px; color: var(--body); }
     .hero-acts { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin-top: 26px; }
     .hero-meta { margin-top: 14px; font-size: 13px; color: var(--mute); }
 
-    /* 主舞台预览卡 */
-    .stage-wrap { margin: 40px auto 0; max-width: 980px; isolation: isolate; }
-    .stage-bar {
-      display: flex; align-items: center; justify-content: space-between; gap: 12px;
-      padding: 10px 14px; border-radius: 18px 18px 0 0;
-      background: var(--surface); border: 1px solid var(--line); border-bottom: 0;
+    /* 3D 视差主舞台 */
+    .stage-3d { perspective: 1400px; margin: 40px auto 0; max-width: 1000px; }
+    .stage-tilt {
+      --rx: 0deg; --ry: 0deg; --mx: 50%; --my: 50%;
+      position: relative; isolation: isolate; border-radius: 20px; overflow: hidden;
+      border: 1px solid rgba(47, 211, 154, .28); background: var(--surface);
+      transform: rotateX(var(--rx)) rotateY(var(--ry));
+      transition: transform 220ms var(--ease);
     }
-    .stage-bar span { font: 600 12px/1 var(--mono); color: var(--mute); }
-    .theme-seg { display: inline-flex; padding: 3px; border-radius: 999px; background: var(--bg); border: 1px solid var(--line); }
-    .theme-seg button {
-      padding: 5px 12px; border-radius: 999px; font-size: 12.5px; font-weight: 600; color: var(--mute);
-      transition: color 150ms var(--ease), background-color 150ms var(--ease);
+    .stage-tilt::after {
+      content: ""; position: absolute; inset: 0; pointer-events: none; z-index: 2;
+      background: radial-gradient(520px circle at var(--mx) var(--my), rgba(47, 211, 154, .11), transparent 55%);
     }
-    .theme-seg button.on { background: var(--mint-soft); color: var(--mint); }
-    .stage-frame {
-      overflow: hidden; border: 1px solid var(--line); background: #09080f;
-    }
-    .stage-frame img { width: 100%; height: auto; transition: opacity 180ms var(--ease); }
-
+    .stage-tilt img { width: 100%; height: auto; }
     .otter-host {
-      display: flex; align-items: center; gap: 12px; width: 100%;
-      padding: 12px 16px; border: 1px solid var(--line); border-top: 0;
-      border-radius: 0 0 18px 18px; background: var(--surface); text-align: left;
+      position: relative; z-index: 3; display: flex; align-items: center; gap: 12px; width: 100%;
+      padding: 13px 18px; border-top: 1px solid var(--line); background: rgba(19, 17, 28, .94); text-align: left;
       transition: background-color 150ms var(--ease);
     }
     @media (hover: hover) { .otter-host:hover { background: var(--surface-2); } }
-    .otter-host img { width: 42px; height: 42px; flex: none; }
+    .otter-host img { width: 44px; height: 44px; flex: none; }
     .otter-host-text { min-width: 0; flex: 1; }
     .otter-host-text strong { display: block; font-size: 13.5px; color: var(--ink); font-weight: 600; }
     .otter-host-text span { display: block; font-size: 12.5px; color: var(--mute); }
     .otter-poke { font: 600 11.5px/1 var(--mono); color: var(--mint); padding: 5px 10px; border-radius: 999px; border: 1px solid rgba(47, 211, 154, .34); flex: none; }
 
     /* 通用区块 */
-    section.sec { padding: 64px 0; border-top: 1px solid var(--line); }
-    .sec-head { text-align: center; margin-bottom: 34px; }
+    section.sec { padding: 72px 0; border-top: 1px solid var(--line); }
+    .sec-head { text-align: center; margin-bottom: 36px; }
     .eyebrow { font: 600 11.5px/1 var(--mono); letter-spacing: .22em; color: var(--mint); text-transform: uppercase; }
     .sec-head h2 { margin: 12px 0 0; color: var(--ink); font-family: var(--display); font-size: clamp(26px, 3.4vw, 36px); line-height: 1.22; letter-spacing: -.015em; }
     .sec-head p { margin: 12px auto 0; max-width: 560px; color: var(--mute); }
 
-    /* 多视图画廊 */
-    .tabs { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin-bottom: 22px; }
-    .tab {
-      padding: 8px 16px; border-radius: 999px; border: 1px solid var(--line);
-      background: var(--surface); font-size: 13.5px; font-weight: 600; color: var(--body);
-      transition: background-color 150ms var(--ease), border-color 150ms var(--ease), color 150ms var(--ease), transform 150ms var(--ease);
+    /* 滚动固定分镜 */
+    .story { display: grid; grid-template-columns: minmax(0, .82fr) minmax(0, 1.18fr); gap: 32px; align-items: start; }
+    .steps { display: grid; gap: 16px; }
+    .step {
+      padding: 22px 24px; border-radius: var(--r-lg); background: var(--surface); border: 1px solid var(--line);
+      cursor: pointer; transition: border-color 180ms var(--ease), background-color 180ms var(--ease), transform 180ms var(--ease);
     }
-    .tab:active { transform: scale(.96); }
-    .tab.on { background: var(--mint-soft); border-color: rgba(47, 211, 154, .45); color: var(--mint); }
-    .shot-panel {
-      display: grid; grid-template-columns: 1.35fr .65fr; gap: 24px; align-items: center;
-      padding: 24px; border-radius: var(--r-lg); background: var(--surface); border: 1px solid var(--line);
+    .step.on { border-color: rgba(47, 211, 154, .5); background: var(--surface-2); transform: translateX(4px); }
+    .step-no { font: 600 11.5px/1 var(--mono); color: var(--mint); letter-spacing: .12em; }
+    .step h3 { margin: 10px 0 0; color: var(--ink); font-size: 18px; }
+    .step p { margin: 8px 0 0; font-size: 14px; color: var(--body); }
+
+    .pin-stage { position: sticky; top: 88px; isolation: isolate; border-radius: var(--r-lg); overflow: hidden; border: 1px solid var(--line-hi); background: var(--surface); }
+    .pin-stage img.shot { width: 100%; height: auto; }
+    .pin-foot { display: flex; align-items: center; gap: 12px; padding: 12px 16px; border-top: 1px solid var(--line); background: var(--bg); }
+    .pin-foot img { width: 34px; height: 34px; }
+    .pin-foot span { font: 600 12.5px/1 var(--mono); color: var(--ink); }
+
+    /* 交互式分流演练场 */
+    .pg-box {
+      padding: 28px; border-radius: var(--r-lg); background: var(--surface); border: 1px solid var(--line);
       isolation: isolate;
     }
-    .shot-box {
-      border-radius: 14px; overflow: hidden; border: 1px solid var(--line);
-      background: #09080f; display: flex; justify-content: center; align-items: center;
+    .pg-top { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 14px; }
+    .pg-modes, .pg-chips { display: flex; flex-wrap: wrap; gap: 8px; }
+    .pg-btn {
+      padding: 7px 14px; border-radius: 999px; border: 1px solid var(--line); background: var(--bg);
+      font-size: 13px; font-weight: 600; color: var(--mute);
+      transition: background-color 150ms var(--ease), border-color 150ms var(--ease), color 150ms var(--ease), transform 150ms var(--ease);
     }
-    .shot-box img.portrait { max-height: 500px; width: auto; }
-    .shot-info h3 { margin: 0; color: var(--ink); font-size: 21px; }
-    .shot-info p { margin: 10px 0 0; font-size: 14.5px; }
-    .shot-pts { margin: 16px 0 0; padding: 0; list-style: none; display: grid; gap: 8px; }
-    .shot-pts li { position: relative; padding-left: 16px; font-size: 13.5px; color: var(--body); }
-    .shot-pts li::before { content: ""; position: absolute; left: 0; top: .62em; width: 6px; height: 6px; border-radius: 50%; background: var(--mint); }
+    .pg-btn:active { transform: scale(.96); }
+    .pg-btn.on { background: var(--mint-soft); border-color: rgba(47, 211, 154, .45); color: var(--mint); }
+    .pg-input-row { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; margin-top: 18px; }
+    .pg-input {
+      flex: 1 1 240px; min-height: 42px; padding: 0 14px; border-radius: 12px;
+      border: 1px solid var(--line-hi); background: var(--bg); color: var(--ink); font-family: var(--mono); font-size: 14px;
+    }
+    .pg-trace {
+      margin-top: 20px; padding: 20px; border-radius: 16px; border: 1px solid var(--line); background: var(--bg);
+      display: grid; grid-template-columns: auto 1fr auto; gap: 18px; align-items: center;
+    }
+    .pg-node { padding: 10px 14px; border-radius: 12px; background: var(--surface); border: 1px solid var(--line); font: 600 13px/1.3 var(--mono); color: var(--ink); }
+    .pg-wire { height: 28px; width: 100%; }
+    .pg-result { display: flex; flex-wrap: wrap; align-items: center; gap: 14px; margin-top: 16px; }
+    .pg-result img { width: 42px; height: 42px; }
+    .pg-pill { padding: 5px 11px; border-radius: 999px; font: 700 12px/1 var(--mono); }
+    .pg-pill.is-proxy { background: var(--mint-soft); color: var(--mint); }
+    .pg-pill.is-direct { background: rgba(91, 140, 255, .16); color: var(--cool); }
+    .pg-pill.is-block { background: rgba(255, 122, 107, .16); color: var(--coral); }
 
-    /* 四大能力 */
+    /* 日夜拖拽对比 */
+    .cmp {
+      position: relative; max-width: 980px; margin: 0 auto; border-radius: var(--r-lg); overflow: hidden;
+      border: 1px solid var(--line-hi); user-select: none; touch-action: pan-y; cursor: ew-resize; isolation: isolate;
+    }
+    .cmp img { width: 100%; height: auto; pointer-events: none; }
+    .cmp-top { position: absolute; inset: 0; }
+    .cmp-bar {
+      position: absolute; top: 0; bottom: 0; width: 2px; background: var(--mint); transform: translateX(-50%);
+      pointer-events: none;
+    }
+    .cmp-knob {
+      position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%);
+      width: 40px; height: 40px; border-radius: 50%; background: var(--mint); color: var(--on-mint);
+      display: flex; align-items: center; justify-content: center; font: 700 13px/1 var(--mono);
+    }
+
+    /* iOS 展示 + 四大架构 + 表情 + 下载 + 更新 */
+    .ios-band {
+      display: grid; grid-template-columns: .85fr 1.15fr; gap: 32px; align-items: center;
+      padding: 28px; border-radius: var(--r-lg); background: var(--surface); border: 1px solid var(--line);
+    }
+    .ios-shot { display: flex; justify-content: center; padding: 16px; border-radius: 16px; background: var(--bg); border: 1px solid var(--line); }
+    .ios-shot img { max-height: 460px; width: auto; border-radius: 24px; }
+    .ios-pts { margin: 16px 0 0; padding: 0; list-style: none; display: grid; gap: 10px; }
+    .ios-pts li { position: relative; padding-left: 16px; font-size: 14.5px; }
+    .ios-pts li::before { content: ""; position: absolute; left: 0; top: .62em; width: 6px; height: 6px; border-radius: 50%; background: var(--mint); }
+
     .pillars { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; }
     .pillar { padding: 26px; border-radius: var(--r-lg); background: var(--surface); border: 1px solid var(--line); isolation: isolate; }
     .pillar .tag { display: inline-block; font: 600 11.5px/1 var(--mono); padding: 5px 10px; border-radius: 999px; color: var(--mint); background: var(--mint-soft); }
     .pillar h3 { margin: 14px 0 0; color: var(--ink); font-size: 18.5px; }
     .pillar p { margin: 8px 0 0; font-size: 14px; }
 
-    /* 小獭表情 */
     .moods { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; }
     .mood {
       padding: 20px; border-radius: var(--r); background: var(--surface); border: 1px solid var(--line);
@@ -211,7 +246,6 @@
     .mood strong { display: block; color: var(--ink); font-size: 15px; }
     .mood p { margin: 6px 0 0; font-size: 13px; color: var(--mute); }
 
-    /* 下载 */
     .dl-grid { display: grid; grid-template-columns: 1.2fr .8fr; gap: 16px; }
     .dl-card { padding: 28px; border-radius: var(--r-lg); background: var(--surface); border: 1px solid var(--line); isolation: isolate; }
     .dl-card.primary { border-color: rgba(47, 211, 154, .36); }
@@ -220,7 +254,6 @@
     .dl-acts { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 22px; }
     .dl-note { margin-top: 14px; font-size: 12.5px; color: var(--mute); }
 
-    /* 更新记录 */
     #changelog { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
     #changelog li {
       display: grid; grid-template-columns: 88px 68px 1fr; gap: 14px; align-items: baseline;
@@ -235,9 +268,11 @@
     .foot nav { display: flex; gap: 16px; margin-left: auto; }
     @media (hover: hover) { .foot a:hover { color: var(--ink); } }
 
-    @media (max-width: 860px) {
+    @media (max-width: 900px) {
       .wrap { width: calc(100% - 32px); }
-      .shot-panel, .dl-grid, .pillars { grid-template-columns: 1fr; }
+      .story, .ios-band, .dl-grid, .pillars { grid-template-columns: 1fr; }
+      .pin-stage { position: static; }
+      .pg-trace { grid-template-columns: 1fr; text-align: center; }
       .moods { grid-template-columns: 1fr 1fr; }
       .nav-links a:not(.btn) { display: none; }
       #changelog li { grid-template-columns: 1fr; gap: 6px; }
@@ -246,7 +281,7 @@
 </head>
 
 <body>
-  <div class="grid-bg" aria-hidden="true"></div>
+  <canvas id="ambient" aria-hidden="true"></canvas>
 
   <header class="nav" id="nav">
     <div class="wrap nav-in">
@@ -255,9 +290,10 @@
         水獭连接<small>OTTERLINK</small>
       </a>
       <nav class="nav-links" aria-label="页面导航">
-        <a href="#screens">界面</a>
-        <a href="#features">能力</a>
-        <a href="#otter">小獭</a>
+        <a href="#states">控制台</a>
+        <a href="#playground">分流演练</a>
+        <a href="#themes">日夜对比</a>
+        <a href="#ios">iOS 端</a>
         <a href="#changelog-sec">更新</a>
         <a data-family="members" data-from="otterlink" href="https://otter.appshaw.cn/?from=otterlink#members">水獭家族</a>
         <a class="btn btn-mint btn-sm" href="#download">下载</a>
@@ -266,130 +302,216 @@
   </header>
 
   <main id="top">
-    <section class="hero">
+    <section class="hero" data-tone="live">
       <div class="wrap">
-        <div class="badge hero-in"><i></i><span class="v">v2.0.1</span><span>· macOS Apple Silicon &amp; iOS</span></div>
+        <div class="badge hero-in"><i></i><span class="v">v2.0.2</span><span>· macOS Apple Silicon &amp; iOS</span></div>
         <h1 class="hero-in">一键连通，网络交给我看着。</h1>
-        <p class="lead hero-in">个人网络代理与安全隧道控制台。内置 sing-box 内核开箱即用，支持节点测速、智能分流与双栈 TUN 防泄漏；连接、排障、改规则，同一只小獭全程陪着你。</p>
+        <p class="lead hero-in">内置 sing-box 内核的个人网络代理与安全隧道控制台。实时速率流线、271 国旗节点测速、双栈 TUN 防泄漏与小獭 AI 实查实改，全部收入同一块静谧舞台。</p>
         <div class="hero-acts hero-in">
           <a class="btn btn-mint" data-dl="macos" href="#">下载 macOS 版 (.dmg)</a>
           <a class="btn" data-dl="macos_zip" href="#">便携压缩包 (.zip)</a>
-          <a class="btn" href="#screens">看看界面</a>
+          <a class="btn" href="#playground">试试智能分流</a>
         </div>
         <p class="hero-meta hero-in">Developer ID 签名并经 Apple 公证 · 打开即用 · 配置与日志留在本地</p>
 
-        <div class="stage-wrap hero-in">
-          <div class="stage-bar">
-            <span>OTTERLINK 2.0 · TUNNEL STAGE</span>
-            <div class="theme-seg" role="group" aria-label="切换预览主题">
-              <button type="button" class="on" data-stage="night">夜色模式</button>
-              <button type="button" data-stage="day">日间模式</button>
-            </div>
+        <div class="stage-3d hero-in">
+          <div class="stage-tilt" id="hero-tilt">
+            <img src="https://otter.oss-cn-beijing.aliyuncs.com/library/otter-link/shots/night-stage.webp?v=3" alt="水獭连接 macOS 真实界面截图" width="2480" height="1600" />
+            <button type="button" class="otter-host" id="otter-host" aria-label="戳一下小獭">
+              <img id="host-face" src="https://otter.oss-cn-beijing.aliyuncs.com/library/expr/still/270/calm.webp" alt="小獭" width="44" height="44" />
+              <div class="otter-host-text">
+                <strong id="host-title">通道在线 · 🇯🇵 东京 01 (28ms)</strong>
+                <span id="host-say">通道稳着呢，我在控制台里帮你盯着流量与延迟。</span>
+              </div>
+              <span class="otter-poke">戳一下</span>
+            </button>
           </div>
-          <div class="stage-frame">
-            <img id="hero-stage" data-media="shots/night-stage.webp" src="https://otter.oss-cn-beijing.aliyuncs.com/library/otter-link/shots/night-stage.webp" alt="水獭连接主舞台界面截图" width="1180" height="760" />
-          </div>
-          <button type="button" class="otter-host" id="otter-host" aria-label="戳一下小獭">
-            <img id="host-face" src="https://otter.oss-cn-beijing.aliyuncs.com/library/expr/still/270/calm.webp" alt="小獭" width="42" height="42" />
-            <div class="otter-host-text">
-              <strong id="host-title">隧道平稳 · 夜色控制台</strong>
-              <span id="host-say">通道稳着呢，点击右侧按钮切换日间/夜色实拍。</span>
-            </div>
-            <span class="otter-poke">戳一下</span>
-          </button>
         </div>
       </div>
     </section>
 
-    <section class="sec" id="screens" aria-labelledby="screens-title">
+    <section class="sec" id="states" data-tone="live" aria-labelledby="states-title">
       <div class="wrap">
         <div class="sec-head">
-          <div class="eyebrow">Interface</div>
-          <h2 id="screens-title">看得见的状态，改得明的规则。</h2>
-          <p>桌面端聚焦沉浸主舞台与节点分流工作台，移动端带来液态玻璃浮岛底导与单手三模式切换。</p>
+          <div class="eyebrow">Live Console</div>
+          <h2 id="states-title">跟随滚动，走进四个真实工作台。</h2>
+          <p>每一处界面都来自真实的 Flutter macOS 渲染输出，没有任何虚构概念图。</p>
         </div>
 
-        <div class="tabs" role="tablist" aria-label="界面功能切换">
-          <button type="button" class="tab on" data-shot="stage">连接主舞台</button>
-          <button type="button" class="tab" data-shot="nodes">节点与测速</button>
-          <button type="button" class="tab" data-shot="rules">智能分流</button>
-          <button type="button" class="tab" data-shot="ai">小獭 AI 诊断</button>
-          <button type="button" class="tab" data-shot="ios">iOS 移动端</button>
-        </div>
-
-        <div class="shot-panel">
-          <div class="shot-box">
-            <img id="shot-img" data-media="shots/night-stage.webp" src="https://otter.oss-cn-beijing.aliyuncs.com/library/otter-link/shots/night-stage.webp" alt="水獭连接界面截图" />
+        <div class="story">
+          <div class="steps">
+            <div class="step on" data-step="stage">
+              <span class="step-no">01 · STAGE</span>
+              <h3>流光连接主舞台</h3>
+              <p>左侧显示伴生小獭状态，中央实时展示通道延迟与陪伴计时，右侧双曲线画出上下行实时速率。</p>
+            </div>
+            <div class="step" data-step="nodes">
+              <span class="step-no">02 · NODES</span>
+              <h3>271 国旗识别与并发测速</h3>
+              <p>按国家与地区自动匹配国旗徽章，支持协议分布统计、URL-Test 自动选优与一键全量测速。</p>
+            </div>
+            <div class="step" data-step="rules">
+              <span class="step-no">03 · TOPOLOGY</span>
+              <h3>三层分流拓扑与规则优先级</h3>
+              <p>直观呈现我的规则、国内直连与海外代理三条链路，支持区分手动规则与小獭 AI 添加规则。</p>
+            </div>
+            <div class="step" data-step="ai">
+              <span class="step-no">04 · GENKIT AI</span>
+              <h3>小獭 AI 实查实改先确认</h3>
+              <p>直接对话排查慢节点、测试连通性或添加内网直连规则，所有修改配置的操作必须先经过你的确认。</p>
+            </div>
           </div>
-          <div class="shot-info">
-            <h3 id="shot-title">流光连接主舞台</h3>
-            <p id="shot-desc">当前节点、延迟、实时上下行速率与路由模式一屏总览，一键切换连接与代理模式。</p>
-            <ul class="shot-pts" id="shot-pts">
-              <li>待机静水薄荷、连接晨光、在线翠绿三态色温</li>
-              <li>大号操作按钮配合实时呼吸环与速度读数</li>
-              <li>顶部支持智能分流、全局代理、全部直连快速切换</li>
+
+          <div class="pin-stage">
+            <img class="shot" id="pin-img" src="https://otter.oss-cn-beijing.aliyuncs.com/library/otter-link/shots/night-stage.webp?v=3" alt="水獭连接功能分镜" width="2480" height="1600" />
+            <div class="pin-foot">
+              <img id="pin-face" src="https://otter.oss-cn-beijing.aliyuncs.com/library/expr/still/270/calm.webp" alt="小獭" width="34" height="34" />
+              <span id="pin-cap">主舞台 · 28ms 东京 01 稳定在线</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="sec" id="playground" data-tone="rules" aria-labelledby="pg-title">
+      <div class="wrap">
+        <div class="sec-head">
+          <div class="eyebrow">Interactive Rules</div>
+          <h2 id="pg-title">亲手试一试三层分流路由。</h2>
+          <p>切换上方路由模式或点击下方域名，实时查看数据包在本地规则与远端隧道之间的真实流向。</p>
+        </div>
+
+        <div class="pg-box">
+          <div class="pg-top">
+            <div class="pg-modes" role="group" aria-label="切换路由模式">
+              <button type="button" class="pg-btn on" data-pg-mode="rule">智能分流</button>
+              <button type="button" class="pg-btn" data-pg-mode="global">全局代理</button>
+              <button type="button" class="pg-btn" data-pg-mode="direct">全部直连</button>
+            </div>
+            <div class="pg-chips" role="group" aria-label="预设域名">
+              <button type="button" class="pg-btn on" data-pg-domain="openai.com">openai.com</button>
+              <button type="button" class="pg-btn" data-pg-domain="oa.corp.com">oa.corp.com</button>
+              <button type="button" class="pg-btn" data-pg-domain="bilibili.com">bilibili.com</button>
+              <button type="button" class="pg-btn" data-pg-domain="ads.tracker.net">ads.tracker.net</button>
+            </div>
+          </div>
+
+          <div class="pg-input-row">
+            <input class="pg-input" id="pg-input" type="text" value="openai.com" aria-label="输入测试域名" placeholder="输入任意域名测试分流..." />
+          </div>
+
+          <div class="pg-trace">
+            <div class="pg-node">本机入口 :17890</div>
+            <svg class="pg-wire" viewBox="0 0 320 28" preserveAspectRatio="none" aria-hidden="true">
+              <path id="pg-line" d="M 4 14 Q 160 2 316 14" fill="none" stroke="#2fd39a" stroke-width="2.5" stroke-dasharray="6 6" />
+            </svg>
+            <div class="pg-node" id="pg-target">🇯🇵 东京 01 · IPLC (28ms)</div>
+          </div>
+
+          <div class="pg-result">
+            <img id="pg-face" src="https://otter.oss-cn-beijing.aliyuncs.com/library/expr/still/270/cheer.webp" alt="小獭" width="42" height="42" />
+            <span class="pg-pill is-proxy" id="pg-badge">PROXY · 走代理</span>
+            <span id="pg-reason">openai.com → 命中智能分流海外代理规则，走 🇯🇵 东京 01（28ms）。</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="sec" id="themes" data-tone="night" aria-labelledby="themes-title">
+      <div class="wrap">
+        <div class="sec-head">
+          <div class="eyebrow">Day &amp; Night</div>
+          <h2 id="themes-title">拖动对比：静谧夜色与通透日间。</h2>
+          <p>两套经过调校的色彩令牌跟随系统外观自动切换，白天清晰通透，深夜专注护眼。</p>
+        </div>
+        <div class="cmp" id="theme-cmp">
+          <img src="https://otter.oss-cn-beijing.aliyuncs.com/library/otter-link/shots/day-stage.webp?v=3" alt="水獭连接日间主题" width="2480" height="1600" />
+          <div class="cmp-top" id="cmp-top">
+            <img src="https://otter.oss-cn-beijing.aliyuncs.com/library/otter-link/shots/night-stage.webp?v=3" alt="水獭连接夜间主题" width="2480" height="1600" />
+          </div>
+          <div class="cmp-bar" id="cmp-bar"><div class="cmp-knob">⇄</div></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="sec" id="ios" data-tone="ios" aria-labelledby="ios-title">
+      <div class="wrap">
+        <div class="sec-head">
+          <div class="eyebrow">Mobile</div>
+          <h2 id="ios-title">同一套灵魂，装进口袋里的液态玻璃。</h2>
+        </div>
+        <div class="ios-band">
+          <div class="ios-shot">
+            <img data-media="shots/ios-stage.webp" src="https://otter.oss-cn-beijing.aliyuncs.com/library/otter-link/shots/ios-stage.webp" alt="水獭连接 iOS 移动端界面" />
+          </div>
+          <div>
+            <h3>iOS 独立 PacketTunnel 扩展</h3>
+            <p>把桌面端的三模式分流、Genkit 小獭助手和实时流量仪完整带到 iPhone 与 iPad 上，单手拇指即可完成全部常用操作。</p>
+            <ul class="ios-pts">
+              <li>独立 NetworkExtension 双栈隧道，支持网络切换自动重连</li>
+              <li>滚动时自动收起顶栏与悬浮胶囊底导，视野更开阔</li>
+              <li>共享 App Group 与桌面小组件实时显示连接状态</li>
             </ul>
           </div>
         </div>
       </div>
     </section>
 
-    <section class="sec" id="features" aria-labelledby="features-title">
+    <section class="sec" id="features" data-tone="nodes" aria-labelledby="features-title">
       <div class="wrap">
         <div class="sec-head">
           <div class="eyebrow">Architecture</div>
-          <h2 id="features-title">专业内核交给 sing-box，细节交给小獭。</h2>
+          <h2 id="features-title">内核扎实，界面克制。</h2>
         </div>
         <div class="pillars">
           <article class="pillar">
             <span class="tag">OUT OF BOX</span>
             <h3>内置 sing-box 内核，拖入即可使用</h3>
-            <p>安装包内置签名公证后的 arm64 sing-box 核心，无需额外命令行安装或手动配置环境路径，下载拖入应用程序即可启动。</p>
+            <p>安装包内置签名公证后的 arm64 sing-box 核心，无需命令行安装或手动指定路径。</p>
           </article>
           <article class="pillar">
             <span class="tag">DUAL-STACK TUN</span>
             <h3>双栈 TUN 与防 DNS 泄漏</h3>
-            <p>支持系统代理与 TUN 虚拟网卡双模式。严格路由配合双轨 DNS 分流与 IPv6 防护，避免网页与 OAuth 登录走偏。</p>
+            <p>严格路由配合双轨 DNS 分流与 IPv6 防护，避免网页与 OAuth 登录走偏。</p>
           </article>
           <article class="pillar">
             <span class="tag">SUBSCRIPTION</span>
             <h3>多协议订阅与批量测速</h3>
-            <p>兼容主流节点协议与机场订阅，支持国旗地区自动识别、分组筛选以及一键并发测速与自动选优。</p>
+            <p>兼容主流节点协议与机场订阅，支持国旗地区自动识别与一键并发测速。</p>
           </article>
           <article class="pillar">
             <span class="tag">GENKIT AI</span>
             <h3>小獭 AI 实查实改，先确认后生效</h3>
-            <p>接入 Genkit 多模型引擎，可直接查询节点延迟、测试连通性并帮你添加直连或代理规则，写操作先弹确认卡。</p>
+            <p>接入 Genkit 多模型引擎，只读排障自动执行，改规则或切模式先弹出确认卡。</p>
           </article>
         </div>
       </div>
     </section>
 
-    <section class="sec" id="otter" aria-labelledby="otter-title">
+    <section class="sec" id="otter" data-tone="live" aria-labelledby="otter-title">
       <div class="wrap">
         <div class="sec-head">
           <div class="eyebrow">Companion</div>
           <h2 id="otter-title">同一只小獭，陪着网络起落。</h2>
-          <p>接通时替你守着线路，节点抖动时跟着着急，深夜还挂着代理它会轻声劝你早点休息。</p>
         </div>
         <div class="moods">
           <div class="mood">
-            <img data-face="calm" data-expr="still/270/calm.webp" src="https://otter.oss-cn-beijing.aliyuncs.com/library/expr/still/270/calm.webp" alt="平静" width="104" height="104" loading="lazy" />
+            <img data-face="calm" src="https://otter.oss-cn-beijing.aliyuncs.com/library/expr/still/270/calm.webp" alt="平静" width="104" height="104" loading="lazy" />
             <strong>隧道平稳</strong>
             <p>通道在线，延迟稳定在低位。</p>
           </div>
           <div class="mood">
-            <img data-face="cheer" data-expr="still/270/cheer.webp" src="https://otter.oss-cn-beijing.aliyuncs.com/library/expr/still/270/cheer.webp" alt="欢呼" width="104" height="104" loading="lazy" />
+            <img data-face="cheer" src="https://otter.oss-cn-beijing.aliyuncs.com/library/expr/still/270/cheer.webp" alt="欢呼" width="104" height="104" loading="lazy" />
             <strong>一键连通</strong>
             <p>测速完成，帮你选到最快线路。</p>
           </div>
           <div class="mood">
-            <img data-face="sweat" data-expr="still/270/sweat.webp" src="https://otter.oss-cn-beijing.aliyuncs.com/library/expr/still/270/sweat.webp" alt="冒汗" width="104" height="104" loading="lazy" />
+            <img data-face="sweat" src="https://otter.oss-cn-beijing.aliyuncs.com/library/expr/still/270/sweat.webp" alt="冒汗" width="104" height="104" loading="lazy" />
             <strong>线路波动</strong>
             <p>发现超时或 DNS 异常，提醒排查。</p>
           </div>
           <div class="mood">
-            <img data-face="sleepy" data-expr="still/270/sleepy.webp" src="https://otter.oss-cn-beijing.aliyuncs.com/library/expr/still/270/sleepy.webp" alt="犯困" width="104" height="104" loading="lazy" />
+            <img data-face="sleepy" src="https://otter.oss-cn-beijing.aliyuncs.com/library/expr/still/270/sleepy.webp" alt="犯困" width="104" height="104" loading="lazy" />
             <strong>深夜陪护</strong>
             <p>挂着后台悄悄跑，安静不打扰。</p>
           </div>
@@ -397,11 +519,11 @@
       </div>
     </section>
 
-    <section class="sec" id="download" aria-labelledby="download-title">
+    <section class="sec" id="download" data-tone="live" aria-labelledby="download-title">
       <div class="wrap">
         <div class="sec-head">
           <div class="eyebrow">Download</div>
-          <h2 id="download-title">下载水獭连接 <span class="v">v2.0.1</span></h2>
+          <h2 id="download-title">下载水獭连接 <span class="v">v2.0.2</span></h2>
         </div>
         <div class="dl-grid">
           <div class="dl-card primary">
@@ -411,7 +533,7 @@
               <a class="btn btn-mint" data-dl="macos" href="#">下载 DMG 安装包</a>
               <a class="btn" data-dl="macos_zip" href="#">下载 ZIP 便携包</a>
             </div>
-            <p class="dl-note">当前版本：<span class="v">v2.0.1</span> · TUN 模式首次开启需授权一次。</p>
+            <p class="dl-note">当前版本：<span class="v">v2.0.2</span> · TUN 模式首次开启需授权一次。</p>
           </div>
           <div class="dl-card">
             <h3>iOS 移动端</h3>
@@ -425,7 +547,7 @@
       </div>
     </section>
 
-    <section class="sec" id="changelog-sec" aria-labelledby="changelog-title">
+    <section class="sec" id="changelog-sec" data-tone="night" aria-labelledby="changelog-title">
       <div class="wrap">
         <div class="sec-head">
           <div class="eyebrow">Changelog</div>
@@ -445,7 +567,7 @@
       <span>© 2026 水獭家族 · Asher_Shao</span>
       <a href="https://beian.miit.gov.cn/" target="_blank" rel="noopener">浙ICP备2026105226号-1</a>
       <nav aria-label="页脚导航">
-        <a href="#screens">界面</a>
+        <a href="#states">控制台</a>
         <a href="#download">下载</a>
         <a data-family="members" data-from="otterlink" href="https://otter.appshaw.cn/?from=otterlink#members">水獭家族</a>
       </nav>
@@ -455,165 +577,7 @@
   <script src="../shared/vendor/gsap.min.js" defer></script>
   <script src="../shared/vendor/ScrollTrigger.min.js" defer></script>
   <script src="../shared/family.js" data-app="otter-link" defer></script>
-  <script>
-    addEventListener("DOMContentLoaded", function () {
-      var nav = document.getElementById("nav");
-      var onScroll = function () { nav.classList.toggle("solid", scrollY > 8); };
-      addEventListener("scroll", onScroll, { passive: true });
-      onScroll();
-
-      var BASE = "https://otter.oss-cn-beijing.aliyuncs.com/library/otter-link/";
-      var mediaUrl = function (rel) {
-        return window.otterMedia ? window.otterMedia(rel) : (BASE + rel);
-      };
-
-      var reduceMotion = matchMedia("(prefers-reduced-motion: reduce)").matches;
-      var exprDir = reduceMotion ? "/still/270/" : "/anim/270/";
-
-      var hostFace = document.getElementById("host-face");
-      var hostTitle = document.getElementById("host-title");
-      var hostSay = document.getElementById("host-say");
-      hostFace.src = "https://otter.oss-cn-beijing.aliyuncs.com/library/expr" + exprDir + "calm.webp";
-
-      var POKES = [
-        ["cheer", "测速全绿，现在走代理通道非常顺滑！"],
-        ["think", "需要直连某个内网域名？小獭 AI 帮你加规则。"],
-        ["calm", "通道稳着呢，点击右侧按钮切换日间/夜色实拍。"]
-      ];
-      var pokeIdx = 0;
-
-      document.getElementById("otter-host").addEventListener("click", function () {
-        var item = POKES[pokeIdx % POKES.length];
-        pokeIdx += 1;
-        hostFace.src = "https://otter.oss-cn-beijing.aliyuncs.com/library/expr" + exprDir + item[0] + ".webp";
-        hostSay.textContent = item[1];
-        if (window.gsap && !reduceMotion) {
-          gsap.fromTo(hostFace, { scale: 0.88, rotate: -6 }, { scale: 1, rotate: 0, duration: 0.3, ease: "back.out(2)" });
-        }
-      });
-
-      /* 首屏日夜预览切换 */
-      var heroImg = document.getElementById("hero-stage");
-      document.querySelectorAll(".theme-seg button").forEach(function (btn) {
-        btn.addEventListener("click", function () {
-          document.querySelectorAll(".theme-seg button").forEach(function (b) { b.classList.remove("on"); });
-          btn.classList.add("on");
-          var isDay = btn.dataset.stage === "day";
-          heroImg.src = mediaUrl(isDay ? "shots/day-stage.webp" : "shots/night-stage.webp");
-          hostTitle.textContent = isDay ? "隧道平稳 · 日间控制台" : "隧道平稳 · 夜色控制台";
-          hostFace.src = "https://otter.oss-cn-beijing.aliyuncs.com/library/expr" + exprDir + (isDay ? "morning.webp" : "calm.webp");
-        });
-      });
-
-      /* 界面多视图切换 */
-      var SHOTS = {
-        stage: {
-          img: "shots/night-stage.webp",
-          portrait: false,
-          title: "流光连接主舞台",
-          desc: "当前节点、延迟、实时上下行速率与路由模式一屏总览，一键切换连接与代理模式。",
-          pts: ["待机静水薄荷、连接晨光、在线翠绿三态色温", "大号操作按钮配合实时呼吸环与速度读数", "顶部支持智能分流、全局代理、全部直连快速切换"]
-        },
-        nodes: {
-          img: "shots/night-nodes.webp",
-          portrait: false,
-          title: "节点列表与并发测速",
-          desc: "按地区自动识别 271 个国家与地区旗帜，快速筛选、测速并切换最佳出口节点。",
-          pts: ["支持延迟徽章着色，快慢一眼分辨", "支持按订阅来源、协议类型与地区检索", "单节点或全量并发延迟测试"]
-        },
-        rules: {
-          img: "shots/night-rules.webp",
-          portrait: false,
-          title: "智能分流与规则管理",
-          desc: "清晰区分直连、代理与拦截规则，支持手动添加或由小獭 AI 辅助生成并标记来源。",
-          pts: ["支持域名后缀、关键字与 IP CIDR 匹配", "AI 添加的规则保留专属标记，随时可编辑覆盖", "直连域名优先于 Fake-IP 规则避免回环"]
-        },
-        ai: {
-          img: "shots/night-ai.webp",
-          portrait: false,
-          title: "小獭 AI 网络诊断助手",
-          desc: "基于 Genkit 编排的多模型助手，支持查询节点延迟、排查异常日志与安全修改规则。",
-          pts: ["支持 OpenAI、Anthropic 与 Gemini 多模型配置", "只读排查自动完成，写配置先弹出确认卡片", "结合实时运行状态给出可落地的排查建议"]
-        },
-        ios: {
-          img: "shots/ios-stage.webp",
-          portrait: true,
-          title: "iOS 液态玻璃移动端",
-          desc: "专为单手操作打造的悬浮胶囊底导、三模式分流栏与独立 PacketTunnel 系统级隧道。",
-          pts: ["滚动自动收起顶栏与底导，留出最大内容视野", "支持规则、全局、直连三模式一键切换", "支持 App Group 共享状态与桌面小组件"]
-        }
-      };
-
-      var shotImg = document.getElementById("shot-img");
-      var shotTitle = document.getElementById("shot-title");
-      var shotDesc = document.getElementById("shot-desc");
-      var shotPts = document.getElementById("shot-pts");
-
-      document.querySelectorAll(".tab[data-shot]").forEach(function (tab) {
-        tab.addEventListener("click", function () {
-          var item = SHOTS[tab.dataset.shot];
-          if (!item) return;
-          document.querySelectorAll(".tab[data-shot]").forEach(function (t) { t.classList.remove("on"); });
-          tab.classList.add("on");
-          shotImg.src = mediaUrl(item.img);
-          shotImg.classList.toggle("portrait", !!item.portrait);
-          shotTitle.textContent = item.title;
-          shotDesc.textContent = item.desc;
-          shotPts.textContent = "";
-          item.pts.forEach(function (t) {
-            var li = document.createElement("li");
-            li.textContent = t;
-            shotPts.appendChild(li);
-          });
-        });
-      });
-
-      /* 表情先放静帧，进入视口再换动图 */
-      var faces = document.querySelectorAll("img[data-face]");
-      if (!reduceMotion && "IntersectionObserver" in window) {
-        var fio = new IntersectionObserver(function (es) {
-          es.forEach(function (e) {
-            if (!e.isIntersecting) return;
-            e.target.src = e.target.src.replace("/still/270/", "/anim/270/");
-            fio.unobserve(e.target);
-          });
-        }, { rootMargin: "120px 0px" });
-        faces.forEach(function (el) { fio.observe(el); });
-      }
-
-      /* GSAP + ScrollTrigger */
-      if (window.gsap) {
-        if (window.ScrollTrigger) gsap.registerPlugin(ScrollTrigger);
-        var mm = gsap.matchMedia();
-        mm.add("(prefers-reduced-motion: no-preference)", function () {
-          gsap.from(".hero-in", {
-            y: 16,
-            opacity: 0,
-            duration: 0.5,
-            stagger: 0.08,
-            ease: "power3.out",
-            clearProps: "transform,opacity"
-          });
-          if (window.ScrollTrigger) {
-            ScrollTrigger.batch(".pillar, .mood, .dl-card", {
-              start: "top 88%",
-              once: true,
-              onEnter: function (batch) {
-                gsap.from(batch, {
-                  y: 16,
-                  opacity: 0,
-                  duration: 0.48,
-                  stagger: 0.07,
-                  ease: "power3.out",
-                  clearProps: "transform,opacity"
-                });
-              }
-            });
-          }
-        });
-      }
-    });
-  </script>
+  <script src="site.js" defer></script>
 </body>
 
 </html>
