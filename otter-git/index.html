@@ -259,7 +259,7 @@
         <a href="#download">下载与更新</a>
         <a href="demo/">在线试用</a>
         <a data-family="members" data-from="ottergit" href="https://otter.appshaw.cn/?from=ottergit#members">水獭家族</a>
-        <a class="btn btn-amber btn-sm" href="#download">下载</a>
+        <a class="btn btn-amber btn-sm" href="#download">下载 v3.2.4</a>
       </nav>
     </div>
   </header>
@@ -287,7 +287,7 @@
                 <button type="button" data-repo="pushed">已推送</button>
               </div>
             </div>
-            <img class="hero-shot" id="hero-stage" data-media="shots/history-dark.webp" src="https://otter.oss-cn-beijing.aliyuncs.com/library/otter-git/shots/history-dark.webp" alt="水獭 Git 提交图谱界面" width="2560" height="1600" />
+            <img class="hero-shot" id="hero-stage" data-media="shots/history-dark.webp?v=3" src="https://otter.oss-cn-beijing.aliyuncs.com/library/otter-git/shots/history-dark.webp?v=3" alt="水獭 Git 提交图谱界面" width="2560" height="1600" />
             <button type="button" class="otter-host" id="otter-host" aria-label="戳一下小獭">
               <img id="host-face" src="https://otter.oss-cn-beijing.aliyuncs.com/library/expr/still/270/cheer.webp" alt="小獭" width="44" height="44" />
               <div class="otter-host-text">
@@ -317,7 +317,7 @@
 
         <div class="shot-panel">
           <div class="shot-box">
-            <img id="shot-img" data-media="shots/history-dark.webp" src="https://otter.oss-cn-beijing.aliyuncs.com/library/otter-git/shots/history-dark.webp" alt="水獭 Git 界面截图" />
+            <img id="shot-img" data-media="shots/history-dark.webp?v=3" src="https://otter.oss-cn-beijing.aliyuncs.com/library/otter-git/shots/history-dark.webp?v=3" alt="水獭 Git 界面截图" />
           </div>
           <div class="shot-info">
             <h3 id="shot-title">Commit Graph 提交泳道</h3>
@@ -326,9 +326,9 @@
         </div>
 
         <div class="cmp" id="theme-cmp" aria-label="拖动对比日夜主题">
-          <img data-media="shots/history-light.webp" src="https://otter.oss-cn-beijing.aliyuncs.com/library/otter-git/shots/history-light.webp" alt="水獭 Git 浅色主题" width="2560" height="1600" />
+          <img data-media="shots/history-light.webp?v=3" src="https://otter.oss-cn-beijing.aliyuncs.com/library/otter-git/shots/history-light.webp?v=3" alt="水獭 Git 浅色主题" width="2560" height="1600" />
           <div class="cmp-top" id="cmp-top">
-            <img data-media="shots/history-dark.webp" src="https://otter.oss-cn-beijing.aliyuncs.com/library/otter-git/shots/history-dark.webp" alt="水獭 Git 深色主题" width="2560" height="1600" />
+            <img data-media="shots/history-dark.webp?v=3" src="https://otter.oss-cn-beijing.aliyuncs.com/library/otter-git/shots/history-dark.webp?v=3" alt="水獭 Git 深色主题" width="2560" height="1600" />
           </div>
           <span class="cmp-tag is-left">夜间模式</span>
           <span class="cmp-tag is-right">日间模式</span>
@@ -566,10 +566,10 @@
 
       /* RepoTone 4 态切换 */
       var REPO_STATES = {
-        clean: ["shots/history-dark.webp", "dawn", "cheer", "工作区干净 · 提交泳道清晰", "提交完顺手就能推送，凌晨写代码记得去睡。"],
-        dirty: ["shots/files-dark.webp", "dirty", "focus", "3 个文件待暂存 · 可按块勾选", "并排对照改动行，不想一起提交的块直接放着。"],
-        conflict: ["shots/conflict-dark.webp", "conflict", "think", "发现合并冲突 · 三方逐块对比", "基线、本地、传入三栏并排，点一下就选好保留侧。"],
-        pushed: ["shots/ai-dark.webp", "pushed", "great", "推送完成 · 小獭记住仓库规范", "这次推送很顺，需要时我还能按仓级规范帮你拟提交说明。"]
+        clean: ["shots/history-dark.webp?v=3", "dawn", "cheer", "工作区干净 · 提交泳道清晰", "提交完顺手就能推送，凌晨写代码记得去睡。"],
+        dirty: ["shots/files-dark.webp?v=3", "dirty", "focus", "3 个文件待暂存 · 可按块勾选", "并排对照改动行，不想一起提交的块直接放着。"],
+        conflict: ["shots/conflict-dark.webp?v=3", "conflict", "think", "发现合并冲突 · 三方逐块对比", "基线、本地、传入三栏并排，点一下就选好保留侧。"],
+        pushed: ["shots/ai-dark.webp?v=3", "pushed", "great", "推送完成 · 小獭记住仓库规范", "这次推送很顺，需要时我还能按仓级规范帮你拟提交说明。"]
       };
       var heroImg = document.getElementById("hero-stage"), hostFace = document.getElementById("host-face"), hostTitle = document.getElementById("host-title"), hostSay = document.getElementById("host-say");
       hostFace.src = exprUrl("cheer");
@@ -606,10 +606,10 @@
 
       /* 4 视图切换 */
       var SHOTS = {
-        history: ["shots/history-dark.webp", "Commit Graph 提交泳道", "分支泳道清晰排布，键盘翻阅提交时文件改动与提交说明并行加载。"],
-        files: ["shots/files-dark.webp", "工作副本与按块暂存", "并排或行内 Diff 自由切换，按代码块精确暂存与丢弃。"],
-        conflict: ["shots/conflict-dark.webp", "三方合并解冲突", "基线、本地与传入三栏并排对比，逐块点选即可完成合并。"],
-        ai: ["shots/ai-dark.webp", "小獭 AI 仓库助手", "按仓库隔离对话与记忆，推送或变基前先出确认卡。"]
+        history: ["shots/history-dark.webp?v=3", "Commit Graph 提交泳道", "分支泳道清晰排布，键盘翻阅提交时文件改动与提交说明并行加载。"],
+        files: ["shots/files-dark.webp?v=3", "工作副本与按块暂存", "并排或行内 Diff 自由切换，按代码块精确暂存与丢弃。"],
+        conflict: ["shots/conflict-dark.webp?v=3", "三方合并解冲突", "基线、本地与传入三栏并排对比，逐块点选即可完成合并。"],
+        ai: ["shots/ai-dark.webp?v=3", "小獭 AI 仓库助手", "按仓库隔离对话与记忆，推送或变基前先出确认卡。"]
       };
       var shotImg = document.getElementById("shot-img"), shotTitle = document.getElementById("shot-title"), shotDesc = document.getElementById("shot-desc");
       document.querySelectorAll(".tab[data-shot]").forEach(function (tab) {

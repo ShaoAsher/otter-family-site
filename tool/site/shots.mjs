@@ -61,11 +61,20 @@ try {
     if (js) { await send('Runtime.evaluate', { expression: js }); await sleep(extra); }
     for (let w = 0; w < 20; w++) {
       const ok = await send('Runtime.evaluate', {
-        expression: 'Array.from(document.images).every(i => i.complete && i.naturalWidth > 0)',
+        expression: 'Array.from(document.images).filter(i => i.getAttribute("src")).every(i => i.complete && i.naturalWidth > 0)',
         returnByValue: true,
       });
       if (ok.result?.value) break;
       await sleep(250);
+    }
+    const broken = await send('Runtime.evaluate', {
+      expression: 'JSON.stringify(Array.from(document.images).filter(i => i.getAttribute("src") && (!i.complete || i.naturalWidth === 0)).map(i => i.getAttribute("src")))',
+      returnByValue: true,
+    });
+    const brokenList = JSON.parse(broken.result?.value || '[]');
+    if (brokenList.length) {
+      console.error(`✗ ${name} 存在裂图:`, brokenList);
+      throw new Error(`${name} broken images: ${brokenList.join(', ')}`);
     }
     const { result } = await send('Runtime.evaluate', {
       expression: 'JSON.stringify((r=>({x:r.left,y:r.top,w:r.width,h:r.height}))(document.getElementById("win").getBoundingClientRect()))',

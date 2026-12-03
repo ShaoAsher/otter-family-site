@@ -120,17 +120,17 @@ def demo():
         if f.suffix not in (".html", ".js", ".css"):
             continue
         text = f.read_text()
-        new = text.replace("../../assets/otter/expr/", EXPR_URL)
+        new = re.sub(r"(?:\.\./)+assets/otter/expr/", EXPR_URL, text)
         new = re.sub(
-            r"\.\./\.\./assets/brand/([\w./-]+\.\w+)",
+            r"(?:\.\./)+assets/brand/([\w./-]+\.\w+)",
             lambda m: BRAND_URL + _demo_brand_key(APP, m.group(1)),
             new,
         )
-        for ref in re.findall(r"\.\./\.\./(assets/[\w./-]+\.\w+)", new):
+        for ref in re.findall(r"(?:\.\./)+(assets/[\w./-]+\.\w+)", new):
             if ref.startswith("assets/brand/"):
                 continue
             wanted.add(ref)
-        new = re.sub(r"\.\./\.\./(assets/)", r"\1", new)
+        new = re.sub(r"(?:\.\./)+(assets/)", r"\1", new)
         new = re.sub(r'\?v=[0-9.+]+"', f'?v={VER}"', new)
         if new != text:
             f.write_text(new)

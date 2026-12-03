@@ -125,7 +125,7 @@
     if (!nav && !scope) {
       nav = document.querySelector('nav a.btn-sm[href="#download"]');
     }
-    if (nav) nav.textContent = "下载 " + v.split(".").slice(0, 2).join(".");
+    if (nav) nav.textContent = "下载 v" + v;
   }
 
   function fillChangelog(scope, app) {

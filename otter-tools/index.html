@@ -270,7 +270,7 @@
         <a href="#download">下载与更新</a>
         <a href="demo/">在线试用</a>
         <a data-family="members" data-from="ottertools" href="https://otter.appshaw.cn/?from=ottertools#members">水獭家族</a>
-        <a class="btn btn-orange btn-sm" href="#download">下载</a>
+        <a class="btn btn-orange btn-sm" href="#download">下载 v3.2.3</a>
       </nav>
     </div>
   </header>
@@ -300,7 +300,7 @@
               </div>
             </div>
             <div class="stage-frame">
-              <img id="hero-stage" data-media="shots/home-dark.webp?v=2" src="https://otter.oss-cn-beijing.aliyuncs.com/library/otter-tools/shots/home-dark.webp?v=2" alt="水獭工具动态水面首页" width="2560" height="1600" />
+              <img id="hero-stage" data-media="shots/home-dark.webp?v=3" src="https://otter.oss-cn-beijing.aliyuncs.com/library/otter-tools/shots/home-dark.webp?v=3" alt="水獭工具动态水面首页" width="2560" height="1600" />
             </div>
             <div class="otter-host-bar">
               <button type="button" class="otter-host" id="otter-host" aria-label="戳一下小獭">
@@ -335,7 +335,7 @@
 
         <div class="shot-panel">
           <div class="shot-box">
-            <img id="shot-img" data-media="shots/junk-dark.webp?v=2" src="https://otter.oss-cn-beijing.aliyuncs.com/library/otter-tools/shots/junk-dark.webp?v=2" alt="水獭工具截图" />
+            <img id="shot-img" data-media="shots/junk-dark.webp?v=3" src="https://otter.oss-cn-beijing.aliyuncs.com/library/otter-tools/shots/junk-dark.webp?v=3" alt="水獭工具截图" />
           </div>
           <div class="shot-info">
             <h3 id="shot-title">极速垃圾扫描与安全清理</h3>
@@ -344,9 +344,9 @@
         </div>
 
         <div class="cmp" id="theme-cmp" aria-label="拖动对比日夜主题">
-          <img data-media="shots/home-light.webp?v=2" src="https://otter.oss-cn-beijing.aliyuncs.com/library/otter-tools/shots/home-light.webp?v=2" alt="水獭工具浅色主题" width="2560" height="1600" />
+          <img data-media="shots/home-light.webp?v=3" src="https://otter.oss-cn-beijing.aliyuncs.com/library/otter-tools/shots/home-light.webp?v=3" alt="水獭工具浅色主题" width="2560" height="1600" />
           <div class="cmp-top" id="cmp-top">
-            <img data-media="shots/home-dark.webp?v=2" src="https://otter.oss-cn-beijing.aliyuncs.com/library/otter-tools/shots/home-dark.webp?v=2" alt="水獭工具深色主题" width="2560" height="1600" />
+            <img data-media="shots/home-dark.webp?v=3" src="https://otter.oss-cn-beijing.aliyuncs.com/library/otter-tools/shots/home-dark.webp?v=3" alt="水獭工具深色主题" width="2560" height="1600" />
           </div>
           <span class="cmp-tag is-left">夜间模式</span>
           <span class="cmp-tag is-right">日间模式</span>
@@ -594,11 +594,11 @@
       document.querySelectorAll(".mood, .dl-card").forEach(function (el) { bindTilt(el, 5, 6); });
 
       var WATERS = {
-        calm: ["shots/home-dark.webp?v=2", "morning", "水面清澈 · 电脑状态平稳", "磁盘、内存、CPU 都安安静静地浮在水面上。"],
-        busy: ["shots/home-busy.webp?v=2", "focus", "波纹加快 · 处理器正在忙", "正在编译或渲染吧？我在旁边帮你盯着水温。"],
-        alarm: ["shots/home-alarm.webp?v=2", "sweat", "内存一下子紧了 · 建议释放", "水面泛红提醒啦，点一下就能安全腾出内存。"],
-        full: ["shots/home-full.webp?v=2", "bath", "磁盘水位偏高 · 可清理缓存", "扫描完先给你看明细，删完先进废纸篓。"],
-        light: ["shots/home-light.webp?v=2", "calm", "日间模式 · 浅色水面", "跟随系统浅色外观，白天看也清清楚楚。"]
+        calm: ["shots/home-dark.webp?v=3", "morning", "水面清澈 · 电脑状态平稳", "磁盘、内存、CPU 都安安静静地浮在水面上。"],
+        busy: ["shots/home-busy.webp?v=3", "focus", "波纹加快 · 处理器正在忙", "正在编译或渲染吧？我在旁边帮你盯着水温。"],
+        alarm: ["shots/home-alarm.webp?v=3", "sweat", "内存一下子紧了 · 建议释放", "水面泛红提醒啦，点一下就能安全腾出内存。"],
+        full: ["shots/home-full.webp?v=3", "bath", "磁盘水位偏高 · 可清理缓存", "扫描完先给你看明细，删完先进废纸篓。"],
+        light: ["shots/home-light.webp?v=3", "calm", "日间模式 · 浅色水面", "跟随系统浅色外观，白天看也清清楚楚。"]
       };
       var heroImg = document.getElementById("hero-stage"), hostFace = document.getElementById("host-face"), hostTitle = document.getElementById("host-title"), hostSay = document.getElementById("host-say");
       hostFace.src = exprUrl("morning");
@@ -646,11 +646,11 @@
       });
 
       var SHOTS = {
-        junk: ["shots/junk-dark.webp?v=2", "极速垃圾扫描与安全清理", "应用残留、Xcode 缓存与无用语言包分类清晰，默认先进废纸篓，随时可放回。"],
-        mem: ["shots/mem-dark.webp?v=2", "内存压力与大户进程", "实时监控内存压缩与交换空间，找出高占用进程并安全释放。"],
-        perm: ["shots/perm-dark.webp?v=2", "隐私权限与开机自启检查", "集中查看系统敏感权限授权与自启项目。"],
-        quick: ["shots/quick-dark.webp?v=2", "8 个顺手的生活小工具", "定时休眠、Wi-Fi 分享、截图识字 OCR、擦屏幕与实时网速测试。"],
-        tray: ["shots/tray-dark.webp?v=2", "菜单栏与系统托盘卡片", "点击菜单栏图标即可查看健康分、网速与内存水位。"]
+        junk: ["shots/junk-dark.webp?v=3", "极速垃圾扫描与安全清理", "应用残留、Xcode 缓存与无用语言包分类清晰，默认先进废纸篓，随时可放回。"],
+        mem: ["shots/mem-dark.webp?v=3", "内存压力与大户进程", "实时监控内存压缩与交换空间，找出高占用进程并安全释放。"],
+        perm: ["shots/perm-dark.webp?v=3", "隐私权限与开机自启检查", "集中查看系统敏感权限授权与自启项目。"],
+        quick: ["shots/quick-dark.webp?v=3", "8 个顺手的生活小工具", "定时休眠、Wi-Fi 分享、截图识字 OCR、擦屏幕与实时网速测试。"],
+        tray: ["shots/tray-dark.webp?v=3", "菜单栏与系统托盘卡片", "点击菜单栏图标即可查看健康分、网速与内存水位。"]
       };
       var shotImg = document.getElementById("shot-img"), shotTitle = document.getElementById("shot-title"), shotDesc = document.getElementById("shot-desc");
       document.querySelectorAll(".tab[data-shot]").forEach(function (tab) {
