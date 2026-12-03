@@ -29,6 +29,7 @@
     gametime: "otter-gametime",
     ottertools: "otter-tools",
     ottergit: "otter-git",
+    otterlink: "otter-link",
     otterdays: "otter-days"
   };
 

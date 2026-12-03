@@ -21,7 +21,7 @@ SITE = Path(family_site())
 SITE_BUCKET = "ottersite"
 SITE_URL = "https://otter.appshaw.cn/"
 # 与 .github/workflows/pages.yml 的 WEB 一致
-TOPS = ("index.html", "family.json", "shared", "otter-git", "otter-tools", "otter-gametime")
+TOPS = ("index.html", "family.json", "shared", "otter-git", "otter-tools", "otter-gametime", "otter-link")
 SKIP_NAMES = {".DS_Store", ".git", ".gitignore", "__pycache__"}
 SKIP_DIR_PARTS = {"node_modules", "__pycache__", ".git"}
 

@@ -24,6 +24,7 @@ PUBLIC_PREFIXES = (
     "library/otter-git/",
     "library/otter-tools/",
     "library/otter-gametime/",
+    "library/otter-link/",
     "library/release/",
     "library/keep/",
     "library/family.json",
