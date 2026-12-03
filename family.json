@@ -509,7 +509,7 @@
         "#1FB6FF",
         "#5CF2DE"
       ],
-      "latest": "1.2.0",
+      "latest": "1.4.0",
       "legal": {
         "privacy": "https://otter.appshaw.cn/otter-gametime/privacy.html",
         "terms": "https://otter.appshaw.cn/otter-gametime/terms.html",
@@ -519,7 +519,7 @@
         "ios": "https://apps.apple.com/cn/app/id6835758249"
       },
       "download": {
-        "version": "1.2.0",
+        "version": "1.4.0",
         "files": {
           "android": "OtterGameTime-android.zip",
           "android_apk": "OtterGameTime-android.apk"
