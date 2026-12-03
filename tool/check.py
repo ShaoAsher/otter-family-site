@@ -84,11 +84,11 @@ def check_family(errors: list[str]) -> list[str]:
                 ok(f"library expr/{kind}/270 = {c}")
         src = (private / "source" / "still") if private else None
         if src and src.is_dir():
-            jpgs = sum(1 for p in src.glob("*.jpg") if p.is_file())
-            if jpgs and jpgs != n:
-                fail(f"private/source/still 有 {jpgs} 张 jpg，清单 {n}", errors)
-            elif jpgs:
-                ok(f"source/still = {jpgs}")
+            pngs = sum(1 for p in src.glob("*.png") if p.is_file())
+            if pngs and pngs != n:
+                fail(f"private/source/still 有 {pngs} 张 png，清单 {n}", errors)
+            elif pngs:
+                ok(f"source/still = {pngs}")
     else:
         print("· 跳过本地 library（未找到 otter-library）")
 

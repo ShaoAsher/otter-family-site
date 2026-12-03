@@ -140,6 +140,11 @@ xattr -cr "$STAGE/${APP_NAME}.app" 2>/dev/null || true
 
 STAGE_APP="$STAGE/${APP_NAME}.app"
 
+if [[ -x "$ROOT/tool/pre-package.sh" ]]; then
+  echo "==> 执行打包前置脚本: tool/pre-package.sh"
+  bash "$ROOT/tool/pre-package.sh" "$STAGE_APP" "$BUILD_ARCH"
+fi
+
 if [[ "$NOTARIZE" -eq 1 ]]; then
   # 先签并公证 .app（stapler 钉在 app 上），再打 ZIP/DMG。
   bash "$NOTARIZE_SH" "$STAGE_APP"

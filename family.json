@@ -20,7 +20,7 @@
       "page": "https://github.com/ShaoAsher/otter-family-site/releases/tag/{app}-v{version}"
     },
     "libraryVersion": "3.1.0",
-    "libraryBuild": "29",
+    "libraryBuild": "30",
     "library": "https://otter.oss-cn-beijing.aliyuncs.com/library/"
   },
   "apps": {
@@ -50,6 +50,12 @@
         }
       },
       "changelog": [
+        {
+          "version": "3.2.4",
+          "date": "2026-12-03",
+          "zh": "精简全应用设置、AI 助手与 Git 操作提示文案，去掉多余说明；同步全量 120 套新版透明去白边小獭表情静帧。",
+          "en": "Streamlined settings, AI assistant, and Git dialog copy; synced all 120 refreshed edge-cleaned otter expression stills."
+        },
         {
           "version": "3.2.3",
           "date": "2026-12-03",
@@ -257,6 +263,12 @@
       },
       "changelog": [
         {
+          "version": "2.0.3",
+          "date": "2026-12-03",
+          "zh": "修复 macOS 冷启动黑屏并接入原生启动图无缝过渡；精简桌面与移动端设置、分流与 AI 引导文案；同步全量 120 套新版透明去白边小獭表情静帧。",
+          "en": "Fixed macOS cold-start black screen with seamless native splash transition; streamlined desktop and mobile UI copy; synced all 120 refreshed edge-cleaned otter expression stills."
+        },
+        {
           "version": "2.0.1",
           "date": "2026-12-03",
           "zh": "统一 macOS 与 iOS 包名为 com.otter.link，正式接入水獭家族官网与统一发布体系。",
@@ -308,6 +320,12 @@
         }
       },
       "changelog": [
+        {
+          "version": "3.2.3",
+          "date": "2026-12-03",
+          "zh": "精简设置、工具箱与小獭助手引导文案，去掉多余说明；同步全量 120 套新版透明去白边小獭表情静帧。",
+          "en": "Streamlined settings, toolbox, and Otter assistant copy; synced all 120 refreshed edge-cleaned otter expression stills."
+        },
         {
           "version": "3.2.2",
           "date": "2026-12-03",
@@ -508,6 +526,12 @@
         }
       },
       "changelog": [
+        {
+          "version": "1.4.0",
+          "date": "2026-12-03",
+          "zh": "新增记忆章节、一键成片、iCloud / WebDAV 完整备份与 Android 定时提醒修复；精简全应用文案；同步星海蓝启动图与全量 120 套新版小獭表情静帧。",
+          "en": "Added memory chapters, one-tap film export, iCloud / WebDAV backup, and Android daily reminder fixes; streamlined in-app copy; synced refreshed launch art and all 120 otter expression stills."
+        },
         {
           "version": "1.2.0",
           "date": "2026-11-26",

@@ -134,11 +134,14 @@ sign_app() {
     codesign --force --options runtime "$TS_FLAG" --sign "$SIGN_IDENTITY" "$f"
   done < <(find "$app/Contents" -name '*.app' -type d -print0 2>/dev/null)
 
-  # 主可执行文件（若未被 framework 覆盖）
-  local bin
-  bin="$(find "$app/Contents/MacOS" -type f -perm +111 2>/dev/null | head -1 || true)"
-  if [[ -n "$bin" ]]; then
-    codesign --force --options runtime "$TS_FLAG" --sign "$SIGN_IDENTITY" "$bin"
+  # 签 Contents/MacOS 与 Contents/Helpers 下全部可执行文件（含内置内核如 sing-box）
+  while IFS= read -r -d '' f; do
+    codesign --force --options runtime "$TS_FLAG" --sign "$SIGN_IDENTITY" "$f"
+  done < <(find "$app/Contents/MacOS" -type f -perm +111 -print0 2>/dev/null)
+  if [[ -d "$app/Contents/Helpers" ]]; then
+    while IFS= read -r -d '' f; do
+      codesign --force --options runtime "$TS_FLAG" --sign "$SIGN_IDENTITY" "$f"
+    done < <(find "$app/Contents/Helpers" -type f -perm +111 -print0 2>/dev/null)
   fi
 
   echo "==> 签名主应用 (hardened runtime + entitlements)"

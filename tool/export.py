@@ -30,6 +30,23 @@ ANIM_FPS = 12
 PLAN = os.path.join(os.path.dirname(os.path.abspath(__file__)), "v3_plan.json")
 
 
+def despill_white(im):
+    """去除边缘半透明像素的白色贴纸描边：仅对偏白的边缘像素按 alpha 反混色，
+    内部纯白主体、绿幕绿溢与非白边缘不受影响。"""
+    arr = np.asarray(im.convert("RGBA")).astype(np.float32)
+    rgb = arr[..., :3]
+    a = arr[..., 3:4] / 255.0
+    whiteish = (rgb.min(2, keepdims=True) > 170) & (
+        rgb.max(2, keepdims=True) - rgb.min(2, keepdims=True) < 30
+    )
+    edge = (a > 0.12) & (a < 0.98)
+    mask = edge & whiteish
+    safe = np.clip(a, 0.15, 1.0)
+    orig = (rgb - (1 - a) * 255.0) / safe
+    arr[..., :3] = np.where(mask, orig, rgb).clip(0, 255)
+    return Image.fromarray(arr.astype(np.uint8), "RGBA")
+
+
 def chroma_key(im):
     a = np.asarray(im.convert("RGB")).astype(np.int16)
     r, g, b = a[..., 0], a[..., 1], a[..., 2]
@@ -53,12 +70,22 @@ def fresh(dst, src):
     return os.path.exists(dst) and os.path.getmtime(dst) >= os.path.getmtime(src)
 
 
+def _source_still(key):
+    p = f"{RAW_STILL}/{key}.png"
+    return p if os.path.exists(p) else None
+
+
 def export_still(key):
-    src = f"{RAW_STILL}/{key}.jpg"
+    src = _source_still(key)
+    if not src:
+        return
     dsts = {s: f"{d}/{key}.webp" for s, d in STILL_DIRS.items()}
     if all(fresh(d, src) for d in dsts.values()):
         return
-    im = chroma_key(Image.open(src))
+    im = Image.open(src)
+    if im.mode != "RGBA":
+        im = chroma_key(im)  # 绿幕源图走抠像；自带 alpha 的 PNG 直接保留通道
+    im = despill_white(im)
     for s, d in dsts.items():
         os.makedirs(os.path.dirname(d), exist_ok=True)
         im.resize((s, s), Image.LANCZOS).save(d, quality=90, method=6)
@@ -74,7 +101,7 @@ def export_anim(key):
             ["ffmpeg", "-y", "-loglevel", "error", "-i", src, "-vf", f"fps={ANIM_FPS}", f"{tmp}/%03d.png"],
             check=True,
         )
-        frames = [chroma_key(Image.open(f)) for f in sorted(glob.glob(f"{tmp}/*.png"))]
+        frames = [despill_white(chroma_key(Image.open(f))) for f in sorted(glob.glob(f"{tmp}/*.png"))]
     for s, d in dsts.items():
         os.makedirs(os.path.dirname(d), exist_ok=True)
         x = [f.resize((s, s), Image.LANCZOS) for f in frames]
@@ -92,7 +119,7 @@ def export_anim(key):
 
 
 def export_key(k):
-    if os.path.exists(f"{RAW_STILL}/{k}.jpg"):
+    if os.path.exists(f"{RAW_STILL}/{k}.png"):
         export_still(k)
     if os.path.exists(f"{RAW_VIDEO}/{k}.mp4"):
         export_anim(k)
@@ -163,7 +190,7 @@ def mirror_public_expr():
 
 
 def main():
-    keys = sys.argv[1:] or sorted(os.path.basename(p)[:-4] for p in glob.glob(f"{RAW_STILL}/*.jpg"))
+    keys = sys.argv[1:] or sorted(os.path.basename(p)[:-4] for p in glob.glob(f"{RAW_STILL}/*.png"))
     jobs = int(os.environ.get("JOBS", "4"))
     if jobs <= 1:
         for k in keys:
