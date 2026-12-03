@@ -108,13 +108,32 @@
     .hero .lead { max-width: 560px; margin: 14px auto 0; font-size: 16px; color: var(--body); }
     .hero-acts { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin-top: 24px; }
 
+    .stage-3d { perspective: 1400px; margin: 36px auto 0; max-width: 980px; }
     .stage-box {
-      margin: 36px auto 0; max-width: 980px; isolation: isolate;
+      --rx: 0deg; --ry: 0deg; --mx: 50%; --my: 50%;
+      position: relative; isolation: isolate;
       border-radius: 20px; overflow: hidden; border: 1px solid rgba(255, 194, 61, .28); background: var(--surface);
+      transform: rotateX(var(--rx)) rotateY(var(--ry));
+      transition: transform 220ms var(--ease);
     }
-    .stage-box img { width: 100%; height: auto; }
+    .stage-box::after {
+      content: ""; position: absolute; inset: 0; pointer-events: none; z-index: 2;
+      background: radial-gradient(520px circle at var(--mx) var(--my), rgba(255, 194, 61, .12), transparent 55%);
+    }
+    .stage-bar {
+      position: relative; z-index: 3; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px;
+      padding: 10px 14px; background: var(--surface); border-bottom: 1px solid var(--line);
+    }
+    .stage-bar span { font: 600 12px/1 var(--mono); color: var(--mute); }
+    .repo-seg { display: inline-flex; flex-wrap: wrap; gap: 2px; padding: 3px; border-radius: 999px; background: var(--bg); border: 1px solid var(--line); }
+    .repo-seg button {
+      padding: 5px 11px; border-radius: 999px; font-size: 12px; font-weight: 600; color: var(--mute);
+      transition: color 150ms var(--ease), background-color 150ms var(--ease);
+    }
+    .repo-seg button.on { background: var(--amber-soft); color: var(--amber); }
+    .stage-box img.hero-shot { width: 100%; height: auto; display: block; position: relative; z-index: 1; }
     .otter-host {
-      display: flex; align-items: center; gap: 12px; width: 100%;
+      position: relative; z-index: 3; display: flex; align-items: center; gap: 12px; width: 100%;
       padding: 13px 18px; border-top: 1px solid var(--line); background: rgba(19, 17, 28, .94); text-align: left;
       transition: background-color 150ms var(--ease);
     }
@@ -149,34 +168,53 @@
     .shot-info p { margin: 10px 0 0; font-size: 14.5px; color: var(--body); }
 
     .cmp {
-      position: relative; max-width: 960px; margin: 40px auto 0; border-radius: var(--r-lg); overflow: hidden;
-      border: 1px solid var(--line-hi); user-select: none; touch-action: pan-y; cursor: ew-resize; isolation: isolate;
+      position: relative; max-width: 960px; margin: 40px auto 0; aspect-ratio: 16 / 10; border-radius: var(--r-lg); overflow: hidden;
+      border: 1px solid var(--line-hi); background: #09080f; user-select: none; touch-action: pan-y; cursor: ew-resize; isolation: isolate;
     }
-    .cmp img { width: 100%; height: auto; pointer-events: none; }
+    .cmp img { display: block; width: 100%; height: 100%; object-fit: cover; pointer-events: none; }
     .cmp-top { position: absolute; inset: 0; }
-    .cmp-bar { position: absolute; top: 0; bottom: 0; width: 2px; background: var(--amber); transform: translateX(-50%); pointer-events: none; }
+    .cmp-tag {
+      position: absolute; top: 14px; z-index: 3; padding: 5px 11px; border-radius: 999px;
+      background: rgba(11, 10, 18, .72); border: 1px solid rgba(255, 255, 255, .14);
+      font: 600 11.5px/1 var(--mono); color: var(--ink); pointer-events: none; backdrop-filter: blur(8px);
+    }
+    .cmp-tag.is-left { left: 14px; }
+    .cmp-tag.is-right { right: 14px; }
+    .cmp-bar { position: absolute; top: 0; bottom: 0; width: 2px; background: var(--amber); transform: translateX(-50%); pointer-events: none; z-index: 3; }
     .cmp-knob {
       position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%);
       width: 38px; height: 38px; border-radius: 50%; background: var(--amber); color: var(--on-amber);
       display: flex; align-items: center; justify-content: center; font: 700 13px/1 var(--mono);
+      transition: transform 150ms var(--ease);
     }
+    .cmp.dragging .cmp-knob { transform: translate(-50%, -50%) scale(1.12); }
 
     /* 宣传片 + 小獭时刻 */
     .film-box { max-width: 960px; margin: 0 auto; border-radius: var(--r-lg); overflow: hidden; border: 1px solid var(--line); background: #09080f; }
     .film-box video { width: 100%; display: block; }
-    .moods { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; margin-top: 32px; }
+    .moods { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; margin-top: 32px; perspective: 1000px; }
     .mood {
+      --rx: 0deg; --ry: 0deg; --mx: 50%; --my: 50%; position: relative; overflow: hidden;
       padding: 18px; border-radius: var(--r); background: var(--surface); border: 1px solid var(--line); text-align: center;
+      transform: rotateX(var(--rx)) rotateY(var(--ry));
       transition: border-color 200ms var(--ease), transform 200ms var(--ease);
     }
-    @media (hover: hover) { .mood:hover { border-color: rgba(255, 194, 61, .42); transform: translateY(-2px); } }
+    .mood::after, .dl-card::after {
+      content: ""; position: absolute; inset: 0; pointer-events: none;
+      background: radial-gradient(280px circle at var(--mx) var(--my), rgba(255, 194, 61, .11), transparent 60%);
+    }
+    @media (hover: hover) { .mood:hover { border-color: rgba(255, 194, 61, .42); } }
     .mood img { width: 96px; height: 96px; margin: 4px auto 10px; }
     .mood strong { display: block; color: var(--ink); font-size: 14.5px; }
     .mood p { margin: 4px 0 0; font-size: 13px; color: var(--mute); }
 
     /* 下载 + 更新 */
-    .dl-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
-    .dl-card { padding: 26px; border-radius: var(--r-lg); background: var(--surface); border: 1px solid var(--line); }
+    .dl-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; perspective: 1100px; }
+    .dl-card {
+      --rx: 0deg; --ry: 0deg; --mx: 50%; --my: 50%; position: relative; overflow: hidden;
+      padding: 26px; border-radius: var(--r-lg); background: var(--surface); border: 1px solid var(--line);
+      transform: rotateX(var(--rx)) rotateY(var(--ry)); transition: transform 200ms var(--ease), border-color 200ms var(--ease);
+    }
     .dl-card.primary { border-color: rgba(255, 194, 61, .36); }
     .dl-card h3 { margin: 0; color: var(--ink); font-size: 20px; }
     .dl-card p { margin: 8px 0 0; font-size: 14px; color: var(--mute); }
@@ -229,7 +267,7 @@
   <main id="top">
     <section class="hero" data-tone="dawn">
       <div class="wrap">
-        <div class="badge hero-in"><i></i><span class="v">v3.2.3</span><span>· macOS Apple Silicon &amp; Windows</span></div>
+        <div class="badge hero-in"><i></i><span class="v">v3.2.4</span><span>· macOS Apple Silicon &amp; Windows</span></div>
         <h1 class="hero-in">会陪你写代码的 Git 客户端。</h1>
         <p class="lead hero-in">Commit Graph 泳道历史、并排 Diff、按块暂存与三方合并逐块解冲突。</p>
         <div class="hero-acts hero-in">
@@ -238,16 +276,27 @@
           <a class="btn" href="demo/">在线试用</a>
         </div>
 
-        <div class="stage-box hero-in">
-          <img data-media="shots/history-dark.webp" src="https://otter.oss-cn-beijing.aliyuncs.com/library/otter-git/shots/history-dark.webp" alt="水獭 Git 提交图谱界面" width="2560" height="1600" />
-          <button type="button" class="otter-host" id="otter-host" aria-label="戳一下小獭">
-            <img id="host-face" src="https://otter.oss-cn-beijing.aliyuncs.com/library/expr/still/270/cheer.webp" alt="小獭" width="44" height="44" />
-            <div class="otter-host-text">
-              <strong id="host-title">泳道清清楚楚 · 74 个情绪场景</strong>
-              <span id="host-say">提交完顺手就能推送，凌晨写代码记得去睡。</span>
+        <div class="stage-3d hero-in">
+          <div class="stage-box" id="hero-tilt">
+            <div class="stage-bar">
+              <span>OTTERGIT · REPOTONE</span>
+              <div class="repo-seg" role="group" aria-label="切换仓库态势">
+                <button type="button" class="on" data-repo="clean">干净</button>
+                <button type="button" data-repo="dirty">有改动</button>
+                <button type="button" data-repo="conflict">冲突中</button>
+                <button type="button" data-repo="pushed">已推送</button>
+              </div>
             </div>
-            <span class="otter-poke">戳一下</span>
-          </button>
+            <img class="hero-shot" id="hero-stage" data-media="shots/history-dark.webp" src="https://otter.oss-cn-beijing.aliyuncs.com/library/otter-git/shots/history-dark.webp" alt="水獭 Git 提交图谱界面" width="2560" height="1600" />
+            <button type="button" class="otter-host" id="otter-host" aria-label="戳一下小獭">
+              <img id="host-face" src="https://otter.oss-cn-beijing.aliyuncs.com/library/expr/still/270/cheer.webp" alt="小獭" width="44" height="44" />
+              <div class="otter-host-text">
+                <strong id="host-title">工作区干净 · 提交泳道清晰</strong>
+                <span id="host-say">提交完顺手就能推送，凌晨写代码记得去睡。</span>
+              </div>
+              <span class="otter-poke">戳一下</span>
+            </button>
+          </div>
         </div>
       </div>
     </section>
@@ -281,6 +330,8 @@
           <div class="cmp-top" id="cmp-top">
             <img data-media="shots/history-dark.webp" src="https://otter.oss-cn-beijing.aliyuncs.com/library/otter-git/shots/history-dark.webp" alt="水獭 Git 深色主题" width="2560" height="1600" />
           </div>
+          <span class="cmp-tag is-left">夜间模式</span>
+          <span class="cmp-tag is-right">日间模式</span>
           <div class="cmp-bar" id="cmp-bar"><div class="cmp-knob">⇄</div></div>
         </div>
       </div>
@@ -327,7 +378,7 @@
       <div class="wrap">
         <div class="sec-head">
           <div class="eyebrow">Download</div>
-          <h2 id="download-title">获取水獭 Git <span class="v">v3.2.3</span></h2>
+          <h2 id="download-title">获取水獭 Git <span class="v">v3.2.4</span></h2>
         </div>
         <div class="dl-grid">
           <div class="dl-card primary">
@@ -383,50 +434,162 @@
       var exprUrl = function (k) { return "https://otter.oss-cn-beijing.aliyuncs.com/library/expr" + exprDir + k + ".webp"; };
       var mediaUrl = function (rel) { return window.otterMedia ? window.otterMedia(rel) : ("https://otter.oss-cn-beijing.aliyuncs.com/library/otter-git/" + rel); };
 
-      /* RepoTone 环境光场 Canvas */
+      /* RepoTone 环境光场 + Git 分支泳道与提交光点粒子 Canvas */
       var TONES = {
-        dawn: [[255, 194, 61], [176, 124, 255]],
-        calm: [[63, 169, 245], [157, 180, 255]],
-        warm: [[255, 176, 32], [255, 122, 69]]
+        dawn: { a: [255, 194, 61], b: [176, 124, 255], s: 1.0 },
+        calm: { a: [63, 169, 245], b: [157, 180, 255], s: 0.9 },
+        warm: { a: [255, 176, 32], b: [255, 122, 69], s: 1.1 },
+        dirty: { a: [111, 126, 255], b: [255, 194, 61], s: 1.25 },
+        conflict: { a: [255, 110, 96], b: [255, 176, 32], s: 1.45 },
+        pushed: { a: [47, 211, 154], b: [255, 194, 61], s: 1.55 }
       };
       var cv = document.getElementById("ambient"), cx = cv && cv.getContext("2d");
-      var W = 0, H = 0, clock = 0, last = 0, tone = "dawn";
-      var cur = [[255, 194, 61], [176, 124, 255]];
+      var W = 0, H = 0, clock = 0, last = 0, tone = "dawn", mx = 0.5, my = 0.5, boost = 0;
+      var cur = { a: [255, 194, 61], b: [176, 124, 255], s: 1.0 };
+      var commits = [];
+      for (var ci = 0; ci < 18; ci++) {
+        commits.push({
+          lane: ci % 4,
+          u: Math.random(),
+          v: 0.045 + Math.random() * 0.045,
+          r: 2.2 + Math.random() * 1.8
+        });
+      }
+      function triggerPushPulse() { boost = 1.0; }
       function resize() { if (!cv) return; W = cv.width = innerWidth; H = cv.height = innerHeight; }
-      function draw(snap) {
+      function laneY(lane, xNorm) {
+        var base = H * (0.2 + lane * 0.2);
+        return base + Math.sin(xNorm * 4.2 + clock * 0.35 + lane * 1.1) * 26 + (my - 0.5) * 14 * (lane - 1.5);
+      }
+      function draw(snap, dt) {
         if (!cx) return;
-        var t = TONES[tone] || TONES.dawn, k = snap ? 1 : 0.04;
-        for (var i = 0; i < 2; i++) for (var j = 0; j < 3; j++) cur[i][j] += (t[i][j] - cur[i][j]) * k;
+        var t = TONES[tone] || TONES.dawn, k = snap ? 1 : 0.045;
+        for (var j = 0; j < 3; j++) {
+          cur.a[j] += (t.a[j] - cur.a[j]) * k;
+          cur.b[j] += (t.b[j] - cur.b[j]) * k;
+        }
+        cur.s += (t.s + boost * 1.4 - cur.s) * k;
+        boost = Math.max(0, boost - dt * 0.9);
         cx.fillStyle = "#0b0a12";
         cx.fillRect(0, 0, W, H);
         var R = Math.max(W, H) * 0.55;
-        for (i = 0; i < 2; i++) {
-          var px = W * (i === 0 ? 0.28 + 0.1 * Math.sin(clock * 0.2) : 0.74 + 0.1 * Math.cos(clock * 0.16));
-          var py = H * (i === 0 ? 0.24 : 0.68);
+        for (var i = 0; i < 2; i++) {
+          var c = i === 0 ? cur.a : cur.b;
+          var px = W * (i === 0 ? 0.28 + (mx - 0.5) * 0.06 + 0.09 * Math.sin(clock * 0.2) : 0.74 - (mx - 0.5) * 0.05 + 0.09 * Math.cos(clock * 0.16));
+          var py = H * (i === 0 ? 0.24 : 0.68) + (my - 0.5) * 24;
           var g = cx.createRadialGradient(px, py, 0, px, py, R);
-          g.addColorStop(0, "rgba(" + (cur[i][0] | 0) + "," + (cur[i][1] | 0) + "," + (cur[i][2] | 0) + ",0.14)");
+          g.addColorStop(0, "rgba(" + (c[0] | 0) + "," + (c[1] | 0) + "," + (c[2] | 0) + ",0.14)");
           g.addColorStop(1, "rgba(0,0,0,0)");
           cx.fillStyle = g;
           cx.fillRect(0, 0, W, H);
         }
+
+        // 4 条 Git 提交泳道与分支连线
+        for (var l = 0; l < 4; l++) {
+          var col = l % 2 === 0 ? cur.a : cur.b;
+          cx.beginPath();
+          for (var sx = 0; sx <= W; sx += 36) {
+            var sy = laneY(l, sx / Math.max(1, W));
+            if (sx === 0) cx.moveTo(sx, sy); else cx.lineTo(sx, sy);
+          }
+          cx.strokeStyle = "rgba(" + (col[0] | 0) + "," + (col[1] | 0) + "," + (col[2] | 0) + ",0.08)";
+          cx.lineWidth = 1.1;
+          cx.stroke();
+        }
+        // 分叉/合并斜线
+        for (var m = 0; m < 3; m++) {
+          var xA = W * (0.22 + m * 0.26);
+          var xB = xA + 120;
+          cx.beginPath();
+          cx.moveTo(xA, laneY(m, xA / Math.max(1, W)));
+          cx.bezierCurveTo(xA + 60, laneY(m, xA / Math.max(1, W)), xB - 60, laneY(m + 1, xB / Math.max(1, W)), xB, laneY(m + 1, xB / Math.max(1, W)));
+          cx.strokeStyle = "rgba(" + (cur.a[0] | 0) + "," + (cur.a[1] | 0) + "," + (cur.a[2] | 0) + ",0.09)";
+          cx.lineWidth = 1;
+          cx.stroke();
+        }
+
+        if (!reduce) {
+          for (var ci2 = 0; ci2 < commits.length; ci2++) {
+            var cm = commits[ci2];
+            cm.u = (cm.u + cm.v * cur.s * dt) % 1;
+            var px2 = cm.u * (W + 40) - 20;
+            var py2 = laneY(cm.lane, cm.u);
+            var col2 = cm.lane % 2 === 0 ? cur.a : cur.b;
+            var cg = cx.createRadialGradient(px2, py2, 0, px2, py2, cm.r * 5);
+            cg.addColorStop(0, "rgba(" + (col2[0] | 0) + "," + (col2[1] | 0) + "," + (col2[2] | 0) + ",0.85)");
+            cg.addColorStop(1, "rgba(0,0,0,0)");
+            cx.fillStyle = cg;
+            cx.beginPath();
+            cx.arc(px2, py2, cm.r * 5, 0, Math.PI * 2);
+            cx.fill();
+            cx.beginPath();
+            cx.arc(px2, py2, cm.r, 0, Math.PI * 2);
+            cx.fillStyle = "rgba(255,255,255,0.85)";
+            cx.fill();
+          }
+        }
       }
       function tick(ts) {
         if (!last) last = ts;
-        clock += Math.min(0.05, (ts - last) / 1000);
+        var dt = Math.min(0.05, (ts - last) / 1000);
         last = ts;
-        draw(false);
+        clock += dt;
+        draw(false, dt);
         requestAnimationFrame(tick);
       }
+      if (!reduce) addEventListener("mousemove", function (e) { mx = e.clientX / innerWidth; my = e.clientY / innerHeight; }, { passive: true });
       if (cv && cx) {
         resize();
         addEventListener("resize", resize, { passive: true });
-        if (reduce) draw(true); else requestAnimationFrame(tick);
+        if (reduce) draw(true, 0); else requestAnimationFrame(tick);
       }
 
-      /* 活体小獭 */
-      var hostFace = document.getElementById("host-face");
-      var hostSay = document.getElementById("host-say");
+      /* 3D 视差卡片 */
+      function bindTilt(el, maxX, maxY) {
+        if (!el || reduce) return;
+        el.addEventListener("mousemove", function (e) {
+          var r = el.getBoundingClientRect();
+          var dx = (e.clientX - r.left) / r.width - 0.5;
+          var dy = (e.clientY - r.top) / r.height - 0.5;
+          el.style.setProperty("--rx", (-dy * maxX).toFixed(2) + "deg");
+          el.style.setProperty("--ry", (dx * maxY).toFixed(2) + "deg");
+          el.style.setProperty("--mx", ((dx + 0.5) * 100).toFixed(1) + "%");
+          el.style.setProperty("--my", ((dy + 0.5) * 100).toFixed(1) + "%");
+        });
+        el.addEventListener("mouseleave", function () {
+          el.style.setProperty("--rx", "0deg");
+          el.style.setProperty("--ry", "0deg");
+        });
+      }
+      bindTilt(document.getElementById("hero-tilt"), 4.2, 5.2);
+      document.querySelectorAll(".mood, .dl-card").forEach(function (el) { bindTilt(el, 5, 6); });
+
+      /* RepoTone 4 态切换 */
+      var REPO_STATES = {
+        clean: ["shots/history-dark.webp", "dawn", "cheer", "工作区干净 · 提交泳道清晰", "提交完顺手就能推送，凌晨写代码记得去睡。"],
+        dirty: ["shots/files-dark.webp", "dirty", "focus", "3 个文件待暂存 · 可按块勾选", "并排对照改动行，不想一起提交的块直接放着。"],
+        conflict: ["shots/conflict-dark.webp", "conflict", "think", "发现合并冲突 · 三方逐块对比", "基线、本地、传入三栏并排，点一下就选好保留侧。"],
+        pushed: ["shots/ai-dark.webp", "pushed", "great", "推送完成 · 小獭记住仓库规范", "这次推送很顺，需要时我还能按仓级规范帮你拟提交说明。"]
+      };
+      var heroImg = document.getElementById("hero-stage"), hostFace = document.getElementById("host-face"), hostTitle = document.getElementById("host-title"), hostSay = document.getElementById("host-say");
       hostFace.src = exprUrl("cheer");
+      document.querySelectorAll(".repo-seg button[data-repo]").forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          var st = REPO_STATES[btn.dataset.repo];
+          if (!st) return;
+          document.querySelectorAll(".repo-seg button[data-repo]").forEach(function (b) { b.classList.remove("on"); });
+          btn.classList.add("on");
+          tone = st[1];
+          triggerPushPulse();
+          heroImg.src = mediaUrl(st[0]);
+          hostFace.src = exprUrl(st[2]);
+          hostTitle.textContent = st[3];
+          hostSay.textContent = st[4];
+          if (window.gsap && !reduce) gsap.fromTo(heroImg, { opacity: 0.74, scale: 0.99 }, { opacity: 1, scale: 1, duration: 0.28, ease: "power3.out" });
+        });
+      });
+
+      /* 活体小獭 */
       var POKES = [
         ["eat", "代码不会跑，到点先去吃口热饭。"],
         ["overtime", "太晚写代码的话，我会催你去睡觉哦。"],
@@ -435,6 +598,7 @@
       var pi = 0;
       document.getElementById("otter-host").addEventListener("click", function () {
         var it = POKES[pi++ % POKES.length];
+        triggerPushPulse();
         hostFace.src = exprUrl(it[0]);
         hostSay.textContent = it[1];
         if (window.gsap && !reduce) gsap.fromTo(hostFace, { scale: 0.86, rotate: -6 }, { scale: 1, rotate: 0, duration: 0.3, ease: "back.out(2)" });
@@ -457,6 +621,7 @@
           shotImg.src = mediaUrl(s[0]);
           shotTitle.textContent = s[1];
           shotDesc.textContent = s[2];
+          if (window.gsap && !reduce) gsap.fromTo(shotImg, { opacity: 0.74, scale: 0.99 }, { opacity: 1, scale: 1, duration: 0.25, ease: "power3.out" });
         });
       });
 
@@ -470,9 +635,10 @@
       if (cmp) {
         var dragging = false;
         var upd = function (x) { var r = cmp.getBoundingClientRect(); setCmp(((x - r.left) / r.width) * 100); };
-        cmp.addEventListener("pointerdown", function (e) { dragging = true; cmp.setPointerCapture(e.pointerId); upd(e.clientX); });
+        cmp.addEventListener("pointerdown", function (e) { dragging = true; cmp.classList.add("dragging"); cmp.setPointerCapture(e.pointerId); upd(e.clientX); });
         cmp.addEventListener("pointermove", function (e) { if (dragging) upd(e.clientX); });
-        cmp.addEventListener("pointerup", function () { dragging = false; });
+        cmp.addEventListener("pointerup", function () { dragging = false; cmp.classList.remove("dragging"); });
+        cmp.addEventListener("pointercancel", function () { dragging = false; cmp.classList.remove("dragging"); });
         setCmp(52);
       }
 

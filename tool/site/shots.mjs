@@ -24,7 +24,7 @@ const PORT = 9333;
 
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 const prof = mkdtempSync(join(tmpdir(), 'otter-shots-'));
-const chrome = spawn(CHROME, ['--headless=new', '--disable-gpu', '--hide-scrollbars', '--no-first-run', `--user-data-dir=${prof}`,
+const chrome = spawn(CHROME, ['--headless=new', '--disable-gpu', '--hide-scrollbars', '--no-first-run', '--proxy-bypass-list=*.aliyuncs.com', `--user-data-dir=${prof}`,
   `--remote-debugging-port=${PORT}`, '--window-size=1282,802', 'about:blank'], { stdio: 'ignore' });
 
 let ws, seq = 0;
@@ -59,6 +59,14 @@ try {
     await send('Page.navigate', { url: `${PAGE}?embed&nosplash${qs ? '&' + qs : ''}` });
     await sleep(2600);
     if (js) { await send('Runtime.evaluate', { expression: js }); await sleep(extra); }
+    for (let w = 0; w < 20; w++) {
+      const ok = await send('Runtime.evaluate', {
+        expression: 'Array.from(document.images).every(i => i.complete && i.naturalWidth > 0)',
+        returnByValue: true,
+      });
+      if (ok.result?.value) break;
+      await sleep(250);
+    }
     const { result } = await send('Runtime.evaluate', {
       expression: 'JSON.stringify((r=>({x:r.left,y:r.top,w:r.width,h:r.height}))(document.getElementById("win").getBoundingClientRect()))',
       returnByValue: true,

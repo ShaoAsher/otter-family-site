@@ -66,6 +66,15 @@
       overflow-x: hidden;
       transition: background-color 220ms var(--ease), color 220ms var(--ease);
     }
+    #ambient {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 0;
+      pointer-events: none;
+    }
+    main, footer { position: relative; z-index: 1; }
     img, video { display: block; max-width: 100%; height: auto; }
     a { color: inherit; text-decoration: none; }
     button { font: inherit; color: inherit; background: none; border: 0; cursor: pointer; }
@@ -122,14 +131,38 @@
     .hero .lead { max-width: 480px; margin: 14px 0 0; font-size: 16px; color: var(--body); }
     .hero-acts { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 24px; }
 
-    /* 双机错落悬浮舞台 */
+    /* 双机错落悬浮舞台 + 3D 视差倾斜 */
     .phones-wrap { display: grid; gap: 14px; }
+    .phones-3d { perspective: 1200px; }
     .phones {
+      position: relative;
       display: grid; grid-template-columns: 1fr 1fr; gap: 16px; align-items: center;
       padding: 20px; border-radius: var(--r-lg); background: var(--surface); border: 1px solid var(--line);
+      transform-style: preserve-3d;
+      transform: rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg));
+      transition: transform 260ms var(--ease), border-color 220ms var(--ease), box-shadow 260ms var(--ease);
+      will-change: transform;
     }
-    .phones img { border-radius: 22px; border: 1px solid var(--line-hi); width: 100%; height: auto; }
-    .phones img.offset { transform: translateY(18px); }
+    .phones::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      border-radius: inherit;
+      pointer-events: none;
+      opacity: 0;
+      background: radial-gradient(380px circle at var(--mx, 50%) var(--my, 50%), rgba(60, 207, 240, 0.16), transparent 65%);
+      transition: opacity 220ms var(--ease);
+    }
+    @media (hover: hover) {
+      .phones:hover {
+        border-color: color-mix(in srgb, var(--cyan) 36%, transparent);
+        box-shadow: 0 24px 60px rgba(0, 0, 0, .42), 0 0 0 1px color-mix(in srgb, var(--cyan) 16%, transparent);
+      }
+      .phones:hover::after { opacity: 1; }
+    }
+    .phones img { border-radius: 22px; border: 1px solid var(--line-hi); width: 100%; height: auto; transform: translateZ(18px); transition: transform 260ms var(--ease); }
+    .phones img.offset { transform: translateZ(34px) translateY(18px); }
+    .host-row { display: grid; grid-template-columns: 1fr auto; gap: 10px; align-items: stretch; }
     .otter-host {
       display: flex; align-items: center; gap: 12px; width: 100%;
       padding: 13px 16px; border: 1px solid var(--line); border-radius: 16px;
@@ -141,6 +174,23 @@
     .otter-host-text strong { display: block; font-size: 13.5px; color: var(--ink); font-weight: 600; }
     .otter-host-text span { display: block; font-size: 12.5px; color: var(--mute); }
     .otter-poke { font: 600 11.5px/1 var(--mono); color: var(--cyan); padding: 5px 10px; border-radius: 999px; border: 1px solid color-mix(in srgb, var(--cyan) 38%, transparent); flex: none; }
+    .play-sim {
+      position: relative; overflow: hidden;
+      display: inline-flex; align-items: center; gap: 8px;
+      padding: 0 15px; border-radius: 16px;
+      border: 1px solid color-mix(in srgb, var(--cyan) 36%, transparent);
+      background: color-mix(in srgb, var(--surface) 88%, var(--cyan));
+      color: var(--ink); font: 600 12.5px/1 var(--mono);
+      transition: transform 160ms var(--ease), border-color 160ms var(--ease), background-color 160ms var(--ease);
+    }
+    @media (hover: hover) { .play-sim:hover { transform: translateY(-1px); border-color: var(--cyan); } }
+    .play-sim.active { border-color: var(--cyan); }
+    .play-fill {
+      position: absolute; left: 0; bottom: 0; height: 3px; width: 0%;
+      background: linear-gradient(90deg, var(--cyan), #7ce8ff);
+      transition: width 240ms linear;
+    }
+    @media (max-width: 560px) { .host-row { grid-template-columns: 1fr; } .play-sim { padding: 12px 16px; justify-content: center; } }
 
     section.sec { padding: 64px 0; border-top: 1px solid var(--line); }
     .sec-head { text-align: center; margin-bottom: 32px; }
@@ -160,7 +210,12 @@
       display: grid; grid-template-columns: .9fr 1.1fr; gap: 28px; align-items: center;
       padding: 24px; border-radius: var(--r-lg); background: var(--surface); border: 1px solid var(--line); isolation: isolate;
     }
-    .shot-box { border-radius: 16px; padding: 14px; border: 1px solid var(--line); background: var(--bg); display: flex; justify-content: center; }
+    .shot-box {
+      position: relative; border-radius: 16px; padding: 14px; border: 1px solid var(--line); background: var(--bg); display: flex; justify-content: center;
+      transform: perspective(900px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg));
+      transition: transform 240ms var(--ease), border-color 200ms var(--ease);
+      will-change: transform;
+    }
     .shot-box img { max-height: 440px; width: auto; border-radius: 22px; }
     .shot-info h3 { margin: 0; color: var(--ink); font-size: 20px; }
     .shot-info p { margin: 10px 0 0; font-size: 14.5px; color: var(--body); }
@@ -169,16 +224,38 @@
     .film-box video { width: 100%; display: block; }
     .moods { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; margin-top: 32px; }
     .mood {
+      position: relative; overflow: hidden;
       padding: 18px; border-radius: var(--r); background: var(--surface); border: 1px solid var(--line); text-align: center;
-      transition: border-color 200ms var(--ease), transform 200ms var(--ease);
+      transform: perspective(760px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)) translateY(var(--ty, 0px));
+      transition: border-color 200ms var(--ease), transform 240ms var(--ease), box-shadow 240ms var(--ease);
+      will-change: transform;
     }
-    @media (hover: hover) { .mood:hover { border-color: color-mix(in srgb, var(--cyan) 45%, transparent); transform: translateY(-2px); } }
+    .mood::after, .dl-card::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      border-radius: inherit;
+      pointer-events: none;
+      opacity: 0;
+      background: radial-gradient(240px circle at var(--mx, 50%) var(--my, 50%), rgba(60, 207, 240, 0.14), transparent 65%);
+      transition: opacity 220ms var(--ease);
+    }
+    @media (hover: hover) {
+      .mood:hover { border-color: color-mix(in srgb, var(--cyan) 48%, transparent); --ty: -3px; box-shadow: 0 14px 34px rgba(0, 0, 0, .28); }
+      .mood:hover::after, .dl-card:hover::after { opacity: 1; }
+    }
     .mood img { width: 96px; height: 96px; margin: 4px auto 10px; }
     .mood strong { display: block; color: var(--ink); font-size: 14.5px; }
     .mood p { margin: 4px 0 0; font-size: 13px; color: var(--mute); }
 
     .dl-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
-    .dl-card { padding: 26px; border-radius: var(--r-lg); background: var(--surface); border: 1px solid var(--line); }
+    .dl-card {
+      position: relative; overflow: hidden;
+      padding: 26px; border-radius: var(--r-lg); background: var(--surface); border: 1px solid var(--line);
+      transform: perspective(900px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg));
+      transition: transform 240ms var(--ease), border-color 200ms var(--ease);
+      will-change: transform;
+    }
     .dl-card.primary { border-color: color-mix(in srgb, var(--cyan) 40%, transparent); }
     .dl-card h3 { margin: 0; color: var(--ink); font-size: 20px; }
     .dl-card p { margin: 8px 0 0; font-size: 14px; color: var(--mute); }
@@ -209,6 +286,7 @@
 </head>
 
 <body>
+  <canvas id="ambient" aria-hidden="true"></canvas>
   <header class="nav" id="nav">
     <div class="wrap nav-in">
       <a class="brand" href="#top">
@@ -231,7 +309,7 @@
     <section class="hero">
       <div class="wrap hero-grid">
         <div>
-          <div class="badge hero-in"><i></i><span class="v">v1.2.0</span><span>· iOS App Store &amp; Android</span></div>
+          <div class="badge hero-in"><i></i><span class="v">v1.4.0</span><span>· iOS App Store &amp; Android</span></div>
           <h1 class="hero-in">时间花在哪里，<br />是看得见的。</h1>
           <p class="lead hero-in">按住开战计时，收工把截图、实况和一句话的心情收进藏品墙。</p>
           <div class="hero-acts hero-in">
@@ -242,18 +320,27 @@
         </div>
 
         <div class="phones-wrap hero-in">
-          <div class="phones">
-            <img data-media="shots/home.webp" data-shot-dark="shots/home.webp" data-shot-light="shots/home-light.webp" src="https://otter.oss-cn-beijing.aliyuncs.com/library/otter-gametime/shots/home.webp" alt="水獭游时首页" />
-            <img class="offset" data-media="shots/gallery.webp" data-shot-dark="shots/gallery.webp" data-shot-light="shots/gallery-light.webp" src="https://otter.oss-cn-beijing.aliyuncs.com/library/otter-gametime/shots/gallery.webp" alt="水獭游时藏品墙" />
-          </div>
-          <button type="button" class="otter-host" id="otter-host" aria-label="戳一下小獭">
-            <img id="host-face" src="https://otter.oss-cn-beijing.aliyuncs.com/library/expr/still/270/grind.webp" alt="小獭" width="42" height="42" />
-            <div class="otter-host-text">
-              <strong>开战计时 · 游戏手账</strong>
-              <span id="host-say">这局打完就歇会儿吧，我帮你看着时间。</span>
+          <div class="phones-3d">
+            <div class="phones" id="phones-tilt">
+              <img data-media="shots/home.webp" data-shot-dark="shots/home.webp" data-shot-light="shots/home-light.webp" src="https://otter.oss-cn-beijing.aliyuncs.com/library/otter-gametime/shots/home.webp" alt="水獭游时首页" />
+              <img class="offset" data-media="shots/gallery.webp" data-shot-dark="shots/gallery.webp" data-shot-light="shots/gallery-light.webp" src="https://otter.oss-cn-beijing.aliyuncs.com/library/otter-gametime/shots/gallery.webp" alt="水獭游时藏品墙" />
             </div>
-            <span class="otter-poke">戳一下</span>
-          </button>
+          </div>
+          <div class="host-row">
+            <button type="button" class="otter-host" id="otter-host" aria-label="戳一下小獭">
+              <img id="host-face" src="https://otter.oss-cn-beijing.aliyuncs.com/library/expr/still/270/grind.webp" alt="小獭" width="42" height="42" />
+              <div class="otter-host-text">
+                <strong>开战计时 · 游戏手账</strong>
+                <span id="host-say">这局打完就歇会儿吧，我帮你看着时间。</span>
+              </div>
+              <span class="otter-poke">戳一下</span>
+            </button>
+            <button type="button" class="play-sim" id="play-sim" aria-label="试计一局">
+              <span id="play-label">试计一局</span>
+              <span id="play-clock">00:00</span>
+              <span class="play-fill" id="play-fill"></span>
+            </button>
+          </div>
         </div>
       </div>
     </section>
@@ -325,7 +412,7 @@
       <div class="wrap">
         <div class="sec-head">
           <div class="eyebrow">Download</div>
-          <h2 id="download-title">获取水獭游时 <span class="v">v1.2.0</span></h2>
+          <h2 id="download-title">获取水獭游时 <span class="v">v1.4.0</span></h2>
         </div>
         <div class="dl-grid">
           <div class="dl-card primary">
@@ -381,9 +468,10 @@
       var exprUrl = function (k) { return "https://otter.oss-cn-beijing.aliyuncs.com/library/expr" + exprDir + k + ".webp"; };
       var mediaUrl = function (rel) { return window.otterMedia ? window.otterMedia(rel) : ("https://otter.oss-cn-beijing.aliyuncs.com/library/otter-gametime/" + rel); };
 
-      /* 全站日夜模式切换 */
+      /* 全站日夜模式切换 + 星光粒子画布 */
       var themeBtn = document.getElementById("themeToggle");
       var curTheme = "dark";
+      var triggerSparkleBurst = function () {};
       function applyTheme(next) {
         curTheme = next;
         root.setAttribute("data-theme", next);
@@ -391,8 +479,122 @@
         document.querySelectorAll("img[data-shot-dark]").forEach(function (img) {
           img.src = mediaUrl(next === "light" ? img.dataset.shotLight : img.dataset.shotDark);
         });
+        triggerSparkleBurst(14);
       }
       themeBtn.addEventListener("click", function () { applyTheme(curTheme === "light" ? "dark" : "light"); });
+
+      var canvas = document.getElementById("ambient");
+      if (canvas && !reduce) {
+        var ctx = canvas.getContext("2d");
+        var W = 0, H = 0, dpr = 1;
+        var stars = [], sparkles = [];
+        function resizeAmbient() {
+          dpr = Math.min(window.devicePixelRatio || 1, 2);
+          W = window.innerWidth; H = window.innerHeight;
+          canvas.width = Math.floor(W * dpr); canvas.height = Math.floor(H * dpr);
+          ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        }
+        resizeAmbient();
+        window.addEventListener("resize", resizeAmbient);
+        for (var si = 0; si < 34; si++) {
+          stars.push({
+            x: Math.random(),
+            y: Math.random(),
+            r: 1.4 + Math.random() * 2.4,
+            sp: 0.00018 + Math.random() * 0.00025,
+            ph: Math.random() * Math.PI * 2,
+            star4: si % 4 === 0
+          });
+        }
+        triggerSparkleBurst = function (n) {
+          var count = n || 14;
+          for (var i = 0; i < count; i++) {
+            var a = (Math.PI * 2 * i) / count + Math.random() * 0.4;
+            var spd = 1.4 + Math.random() * 2.8;
+            sparkles.push({
+              x: W * (0.35 + Math.random() * 0.35),
+              y: H * (0.28 + Math.random() * 0.25),
+              vx: Math.cos(a) * spd,
+              vy: Math.sin(a) * spd - 0.6,
+              life: 1,
+              size: 4 + Math.random() * 4
+            });
+          }
+        };
+        function drawStar4(x, y, s, alpha, rgb) {
+          ctx.save();
+          ctx.translate(x, y);
+          ctx.fillStyle = "rgba(" + rgb + "," + alpha + ")";
+          ctx.beginPath();
+          ctx.moveTo(0, -s);
+          ctx.quadraticCurveTo(0, 0, s, 0);
+          ctx.quadraticCurveTo(0, 0, 0, s);
+          ctx.quadraticCurveTo(0, 0, -s, 0);
+          ctx.quadraticCurveTo(0, 0, 0, -s);
+          ctx.fill();
+          ctx.restore();
+        }
+        function tickAmbient(ts) {
+          var t = ts * 0.001;
+          var light = curTheme === "light";
+          var rgb = light ? "12,143,194" : "60,207,240";
+          ctx.clearRect(0, 0, W, H);
+
+          var g1 = ctx.createRadialGradient(W * 0.78, H * 0.16, 0, W * 0.78, H * 0.16, Math.max(W, H) * 0.45);
+          g1.addColorStop(0, "rgba(" + rgb + "," + (light ? 0.09 : 0.11) + ")");
+          g1.addColorStop(1, "rgba(" + rgb + ",0)");
+          ctx.fillStyle = g1;
+          ctx.fillRect(0, 0, W, H);
+
+          for (var i = 0; i < stars.length; i++) {
+            var st = stars[i];
+            st.y -= st.sp;
+            if (st.y < -0.05) { st.y = 1.05; st.x = Math.random(); }
+            var px = st.x * W + Math.sin(t + st.ph) * 8;
+            var py = st.y * H;
+            var al = (0.16 + 0.22 * (0.5 + 0.5 * Math.sin(t * 1.8 + st.ph)));
+            if (st.star4) {
+              drawStar4(px, py, st.r * 2.4, al * 1.2, rgb);
+            } else {
+              ctx.beginPath();
+              ctx.arc(px, py, st.r, 0, Math.PI * 2);
+              ctx.fillStyle = "rgba(" + rgb + "," + al + ")";
+              ctx.fill();
+            }
+          }
+          for (var j = sparkles.length - 1; j >= 0; j--) {
+            var sp = sparkles[j];
+            sp.x += sp.vx; sp.y += sp.vy; sp.vy += 0.04; sp.life -= 0.022;
+            if (sp.life <= 0) { sparkles.splice(j, 1); continue; }
+            drawStar4(sp.x, sp.y, sp.size * sp.life, sp.life * 0.75, rgb);
+          }
+          requestAnimationFrame(tickAmbient);
+        }
+        requestAnimationFrame(tickAmbient);
+      }
+
+      /* 3D 倾斜与青色高光 */
+      function bindTilt(sel, maxDeg) {
+        if (reduce || !window.matchMedia("(hover: hover)").matches) return;
+        var deg = maxDeg || 5;
+        document.querySelectorAll(sel).forEach(function (el) {
+          el.addEventListener("pointermove", function (e) {
+            var r = el.getBoundingClientRect();
+            var px = (e.clientX - r.left) / r.width;
+            var py = (e.clientY - r.top) / r.height;
+            el.style.setProperty("--rx", ((0.5 - py) * deg * 2).toFixed(2) + "deg");
+            el.style.setProperty("--ry", ((px - 0.5) * deg * 2).toFixed(2) + "deg");
+            el.style.setProperty("--mx", (px * 100).toFixed(1) + "%");
+            el.style.setProperty("--my", (py * 100).toFixed(1) + "%");
+          });
+          el.addEventListener("pointerleave", function () {
+            el.style.setProperty("--rx", "0deg");
+            el.style.setProperty("--ry", "0deg");
+          });
+        });
+      }
+      bindTilt("#phones-tilt", 4.5);
+      bindTilt(".shot-box, .mood, .dl-card", 5);
 
       /* 活体小獭 */
       var hostFace = document.getElementById("host-face");
@@ -411,6 +613,50 @@
         if (window.gsap && !reduce) gsap.fromTo(hostFace, { scale: 0.86, rotate: -6 }, { scale: 1, rotate: 0, duration: 0.3, ease: "back.out(2)" });
       });
 
+      /* 试计一局 · 模拟开战计时体验 */
+      var playBtn = document.getElementById("play-sim");
+      var playLabel = document.getElementById("play-label");
+      var playClock = document.getElementById("play-clock");
+      var playFill = document.getElementById("play-fill");
+      var simTimer = null, simSec = 0;
+      if (playBtn) {
+        playBtn.addEventListener("click", function () {
+          if (simTimer) {
+            clearInterval(simTimer);
+            simTimer = null;
+            playBtn.classList.remove("active");
+            playLabel.textContent = "已存档";
+            hostFace.src = exprUrl("happy");
+            hostSay.textContent = "这一小局已收进藏品墙，记得喝口水！";
+            triggerSparkleBurst(18);
+            return;
+          }
+          simSec = 0;
+          playBtn.classList.add("active");
+          playLabel.textContent = "计时中";
+          playClock.textContent = "00:00";
+          playFill.style.width = "8%";
+          hostFace.src = exprUrl("grind");
+          hostSay.textContent = "开战计时已开启，点击右侧可随时收工归档。";
+          simTimer = setInterval(function () {
+            simSec += 1;
+            var mm = String(Math.floor(simSec / 60)).padStart(2, "0");
+            var ss = String(simSec % 60).padStart(2, "0");
+            playClock.textContent = mm + ":" + ss;
+            playFill.style.width = Math.min(100, (simSec / 8) * 100) + "%";
+            if (simSec >= 8) {
+              clearInterval(simTimer);
+              simTimer = null;
+              playBtn.classList.remove("active");
+              playLabel.textContent = "完成一局";
+              hostFace.src = exprUrl("happy");
+              hostSay.textContent = "高光时刻已落袋，徽章进度 +1！";
+              triggerSparkleBurst(22);
+            }
+          }, 1000);
+        });
+      }
+
       /* 4 屏切换 */
       var SHOTS = {
         home: ["shots/home.webp", "今日概览与佩戴徽章", "今日游玩时长、最近游玩作品、佩戴徽章与本周曲线一屏呈现。"],
@@ -428,6 +674,7 @@
           shotImg.src = mediaUrl(s[0]);
           shotTitle.textContent = s[1];
           shotDesc.textContent = s[2];
+          if (window.gsap && !reduce) gsap.fromTo(shotImg, { scale: 0.96, opacity: 0.65 }, { scale: 1, opacity: 1, duration: 0.28, ease: "power2.out" });
         });
       });
 

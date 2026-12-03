@@ -108,11 +108,21 @@
     .hero .lead { max-width: 560px; margin: 14px auto 0; font-size: 16px; color: var(--body); }
     .hero-acts { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin-top: 24px; }
 
-    .stage-wrap { margin: 36px auto 0; max-width: 980px; isolation: isolate; }
+    .stage-3d { perspective: 1400px; margin: 36px auto 0; max-width: 980px; }
+    .stage-wrap {
+      --rx: 0deg; --ry: 0deg; --mx: 50%; --my: 50%;
+      position: relative; isolation: isolate; border-radius: 20px; overflow: hidden;
+      border: 1px solid rgba(255, 138, 61, .28); background: var(--surface);
+      transform: rotateX(var(--rx)) rotateY(var(--ry));
+      transition: transform 220ms var(--ease);
+    }
+    .stage-wrap::after {
+      content: ""; position: absolute; inset: 0; pointer-events: none; z-index: 2;
+      background: radial-gradient(520px circle at var(--mx) var(--my), rgba(255, 138, 61, .12), transparent 55%);
+    }
     .stage-bar {
-      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px;
-      padding: 10px 14px; border-radius: 18px 18px 0 0;
-      background: var(--surface); border: 1px solid var(--line); border-bottom: 0;
+      position: relative; z-index: 3; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px;
+      padding: 10px 14px; background: var(--surface); border-bottom: 1px solid var(--line);
     }
     .stage-bar span { font: 600 12px/1 var(--mono); color: var(--mute); }
     .theme-seg { display: inline-flex; flex-wrap: wrap; gap: 2px; padding: 3px; border-radius: 999px; background: var(--bg); border: 1px solid var(--line); }
@@ -121,12 +131,15 @@
       transition: color 150ms var(--ease), background-color 150ms var(--ease);
     }
     .theme-seg button.on { background: var(--orange-soft); color: var(--orange); }
-    .stage-frame { overflow: hidden; border: 1px solid var(--line); background: #09080f; }
-    .stage-frame img { width: 100%; height: auto; }
+    .stage-frame { position: relative; z-index: 1; overflow: hidden; background: #09080f; }
+    .stage-frame img { width: 100%; height: auto; display: block; }
+    .otter-host-bar {
+      position: relative; z-index: 3; display: flex; align-items: center; gap: 12px;
+      padding: 12px 16px; border-top: 1px solid var(--line); background: rgba(19, 17, 28, .94);
+    }
     .otter-host {
-      display: flex; align-items: center; gap: 12px; width: 100%;
-      padding: 13px 18px; border: 1px solid var(--line); border-top: 0;
-      border-radius: 0 0 18px 18px; background: rgba(19, 17, 28, .94); text-align: left;
+      display: flex; align-items: center; gap: 12px; flex: 1; min-width: 0;
+      padding: 4px 8px; border-radius: 12px; text-align: left;
       transition: background-color 150ms var(--ease);
     }
     @media (hover: hover) { .otter-host:hover { background: var(--surface-2); } }
@@ -135,6 +148,15 @@
     .otter-host-text strong { display: block; font-size: 13.5px; color: var(--ink); font-weight: 600; }
     .otter-host-text span { display: block; font-size: 12.5px; color: var(--mute); }
     .otter-poke { font: 600 11.5px/1 var(--mono); color: var(--orange); padding: 5px 10px; border-radius: 999px; border: 1px solid rgba(255, 138, 61, .34); flex: none; }
+    .care-btn {
+      flex: none; display: inline-flex; align-items: center; gap: 6px; padding: 8px 14px; border-radius: 999px;
+      background: var(--orange-soft); border: 1px solid rgba(255, 138, 61, .42); color: var(--orange);
+      font: 600 12.5px/1 var(--sans); white-space: nowrap;
+      transition: transform 150ms var(--ease), background-color 150ms var(--ease);
+    }
+    .care-btn:active { transform: scale(.95); }
+    @media (hover: hover) { .care-btn:hover { background: rgba(255, 138, 61, .22); } }
+    .care-btn b { font-family: var(--mono); }
 
     section.sec { padding: 64px 0; border-top: 1px solid var(--line); }
     .sec-head { text-align: center; margin-bottom: 32px; }
@@ -159,32 +181,51 @@
     .shot-info p { margin: 10px 0 0; font-size: 14.5px; color: var(--body); }
 
     .cmp {
-      position: relative; max-width: 960px; margin: 40px auto 0; border-radius: var(--r-lg); overflow: hidden;
-      border: 1px solid var(--line-hi); user-select: none; touch-action: pan-y; cursor: ew-resize; isolation: isolate;
+      position: relative; max-width: 960px; margin: 40px auto 0; aspect-ratio: 16 / 10; border-radius: var(--r-lg); overflow: hidden;
+      border: 1px solid var(--line-hi); background: #09080f; user-select: none; touch-action: pan-y; cursor: ew-resize; isolation: isolate;
     }
-    .cmp img { width: 100%; height: auto; pointer-events: none; }
+    .cmp img { display: block; width: 100%; height: 100%; object-fit: cover; pointer-events: none; }
     .cmp-top { position: absolute; inset: 0; }
-    .cmp-bar { position: absolute; top: 0; bottom: 0; width: 2px; background: var(--orange); transform: translateX(-50%); pointer-events: none; }
+    .cmp-tag {
+      position: absolute; top: 14px; z-index: 3; padding: 5px 11px; border-radius: 999px;
+      background: rgba(11, 10, 18, .72); border: 1px solid rgba(255, 255, 255, .14);
+      font: 600 11.5px/1 var(--mono); color: var(--ink); pointer-events: none; backdrop-filter: blur(8px);
+    }
+    .cmp-tag.is-left { left: 14px; }
+    .cmp-tag.is-right { right: 14px; }
+    .cmp-bar { position: absolute; top: 0; bottom: 0; width: 2px; background: var(--orange); transform: translateX(-50%); pointer-events: none; z-index: 3; }
     .cmp-knob {
       position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%);
       width: 38px; height: 38px; border-radius: 50%; background: var(--orange); color: var(--on-orange);
       display: flex; align-items: center; justify-content: center; font: 700 13px/1 var(--mono);
+      transition: transform 150ms var(--ease);
     }
+    .cmp.dragging .cmp-knob { transform: translate(-50%, -50%) scale(1.12); }
 
     .film-box { max-width: 960px; margin: 0 auto; border-radius: var(--r-lg); overflow: hidden; border: 1px solid var(--line); background: #09080f; }
     .film-box video { width: 100%; display: block; }
-    .moods { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; margin-top: 32px; }
+    .moods { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; margin-top: 32px; perspective: 1000px; }
     .mood {
+      --rx: 0deg; --ry: 0deg; --mx: 50%; --my: 50%; position: relative; overflow: hidden;
       padding: 18px; border-radius: var(--r); background: var(--surface); border: 1px solid var(--line); text-align: center;
+      transform: rotateX(var(--rx)) rotateY(var(--ry));
       transition: border-color 200ms var(--ease), transform 200ms var(--ease);
     }
-    @media (hover: hover) { .mood:hover { border-color: rgba(255, 138, 61, .42); transform: translateY(-2px); } }
+    .mood::after, .dl-card::after {
+      content: ""; position: absolute; inset: 0; pointer-events: none;
+      background: radial-gradient(280px circle at var(--mx) var(--my), rgba(255, 138, 61, .11), transparent 60%);
+    }
+    @media (hover: hover) { .mood:hover { border-color: rgba(255, 138, 61, .42); } }
     .mood img { width: 96px; height: 96px; margin: 4px auto 10px; }
     .mood strong { display: block; color: var(--ink); font-size: 14.5px; }
     .mood p { margin: 4px 0 0; font-size: 13px; color: var(--mute); }
 
-    .dl-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
-    .dl-card { padding: 26px; border-radius: var(--r-lg); background: var(--surface); border: 1px solid var(--line); }
+    .dl-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; perspective: 1100px; }
+    .dl-card {
+      --rx: 0deg; --ry: 0deg; --mx: 50%; --my: 50%; position: relative; overflow: hidden;
+      padding: 26px; border-radius: var(--r-lg); background: var(--surface); border: 1px solid var(--line);
+      transform: rotateX(var(--rx)) rotateY(var(--ry)); transition: transform 200ms var(--ease), border-color 200ms var(--ease);
+    }
     .dl-card.primary { border-color: rgba(255, 138, 61, .36); }
     .dl-card h3 { margin: 0; color: var(--ink); font-size: 20px; }
     .dl-card p { margin: 8px 0 0; font-size: 14px; color: var(--mute); }
@@ -237,7 +278,7 @@
   <main id="top">
     <section class="hero" data-tone="dawn">
       <div class="wrap">
-        <div class="badge hero-in"><i></i><span class="v">v3.2.2</span><span>· macOS Apple Silicon &amp; Windows</span></div>
+        <div class="badge hero-in"><i></i><span class="v">v3.2.3</span><span>· macOS Apple Silicon &amp; Windows</span></div>
         <h1 class="hero-in">看看水面，就懂电脑。</h1>
         <p class="lead hero-in">水位是磁盘、浑浊是垃圾、波速是 CPU、水温是内存，删东西先进废纸篓。</p>
         <div class="hero-acts hero-in">
@@ -246,28 +287,33 @@
           <a class="btn" href="demo/">在线试用</a>
         </div>
 
-        <div class="stage-wrap hero-in">
-          <div class="stage-bar">
-            <span>OTTERTOOLS · LIVING WATER</span>
-            <div class="theme-seg" role="group" aria-label="切换水面状态">
-              <button type="button" class="on" data-water="calm">平静</button>
-              <button type="button" class="btn-water" data-water="busy">忙碌</button>
-              <button type="button" class="btn-water" data-water="alarm">告急</button>
-              <button type="button" class="btn-water" data-water="full">满载</button>
-              <button type="button" class="btn-water" data-water="light">日间</button>
+        <div class="stage-3d hero-in">
+          <div class="stage-wrap" id="hero-tilt">
+            <div class="stage-bar">
+              <span>OTTERTOOLS · LIVING WATER</span>
+              <div class="theme-seg" role="group" aria-label="切换水面状态">
+                <button type="button" class="on" data-water="calm">平静</button>
+                <button type="button" class="btn-water" data-water="busy">忙碌</button>
+                <button type="button" class="btn-water" data-water="alarm">告急</button>
+                <button type="button" class="btn-water" data-water="full">满载</button>
+                <button type="button" class="btn-water" data-water="light">日间</button>
+              </div>
+            </div>
+            <div class="stage-frame">
+              <img id="hero-stage" data-media="shots/home-dark.webp?v=2" src="https://otter.oss-cn-beijing.aliyuncs.com/library/otter-tools/shots/home-dark.webp?v=2" alt="水獭工具动态水面首页" width="2560" height="1600" />
+            </div>
+            <div class="otter-host-bar">
+              <button type="button" class="otter-host" id="otter-host" aria-label="戳一下小獭">
+                <img id="host-face" src="https://otter.oss-cn-beijing.aliyuncs.com/library/expr/still/270/morning.webp" alt="小獭" width="44" height="44" />
+                <div class="otter-host-text">
+                  <strong id="host-title">水面清澈 · 电脑状态平稳</strong>
+                  <span id="host-say">磁盘、内存、CPU 都安安静静地浮在水面上。</span>
+                </div>
+                <span class="otter-poke">戳一下</span>
+              </button>
+              <button type="button" class="care-btn" id="care-btn">一键养护 · 石头罐 <b id="pebble-count">14</b></button>
             </div>
           </div>
-          <div class="stage-frame">
-            <img id="hero-stage" data-media="shots/home-dark.webp" src="https://otter.oss-cn-beijing.aliyuncs.com/library/otter-tools/shots/home-dark.webp" alt="水獭工具动态水面首页" width="2560" height="1600" />
-          </div>
-          <button type="button" class="otter-host" id="otter-host" aria-label="戳一下小獭">
-            <img id="host-face" src="https://otter.oss-cn-beijing.aliyuncs.com/library/expr/still/270/morning.webp" alt="小獭" width="44" height="44" />
-            <div class="otter-host-text">
-              <strong id="host-title">水面清澈 · 电脑状态平稳</strong>
-              <span id="host-say">磁盘、内存、CPU 都安安静静地浮在水面上。</span>
-            </div>
-            <span class="otter-poke">戳一下</span>
-          </button>
         </div>
       </div>
     </section>
@@ -289,7 +335,7 @@
 
         <div class="shot-panel">
           <div class="shot-box">
-            <img id="shot-img" data-media="shots/junk-dark.webp" src="https://otter.oss-cn-beijing.aliyuncs.com/library/otter-tools/shots/junk-dark.webp" alt="水獭工具截图" />
+            <img id="shot-img" data-media="shots/junk-dark.webp?v=2" src="https://otter.oss-cn-beijing.aliyuncs.com/library/otter-tools/shots/junk-dark.webp?v=2" alt="水獭工具截图" />
           </div>
           <div class="shot-info">
             <h3 id="shot-title">极速垃圾扫描与安全清理</h3>
@@ -298,10 +344,12 @@
         </div>
 
         <div class="cmp" id="theme-cmp" aria-label="拖动对比日夜主题">
-          <img data-media="shots/home-light.webp" src="https://otter.oss-cn-beijing.aliyuncs.com/library/otter-tools/shots/home-light.webp" alt="水獭工具浅色主题" width="2560" height="1600" />
+          <img data-media="shots/home-light.webp?v=2" src="https://otter.oss-cn-beijing.aliyuncs.com/library/otter-tools/shots/home-light.webp?v=2" alt="水獭工具浅色主题" width="2560" height="1600" />
           <div class="cmp-top" id="cmp-top">
-            <img data-media="shots/home-dark.webp" src="https://otter.oss-cn-beijing.aliyuncs.com/library/otter-tools/shots/home-dark.webp" alt="水獭工具深色主题" width="2560" height="1600" />
+            <img data-media="shots/home-dark.webp?v=2" src="https://otter.oss-cn-beijing.aliyuncs.com/library/otter-tools/shots/home-dark.webp?v=2" alt="水獭工具深色主题" width="2560" height="1600" />
           </div>
+          <span class="cmp-tag is-left">夜间模式</span>
+          <span class="cmp-tag is-right">日间模式</span>
           <div class="cmp-bar" id="cmp-bar"><div class="cmp-knob">⇄</div></div>
         </div>
       </div>
@@ -348,7 +396,7 @@
       <div class="wrap">
         <div class="sec-head">
           <div class="eyebrow">Download</div>
-          <h2 id="download-title">获取水獭工具 <span class="v">v3.2.2</span></h2>
+          <h2 id="download-title">获取水獭工具 <span class="v">v3.2.3</span></h2>
         </div>
         <div class="dl-grid">
           <div class="dl-card primary">
@@ -404,75 +452,184 @@
       var exprUrl = function (k) { return "https://otter.oss-cn-beijing.aliyuncs.com/library/expr" + exprDir + k + ".webp"; };
       var mediaUrl = function (rel) { return window.otterMedia ? window.otterMedia(rel) : ("https://otter.oss-cn-beijing.aliyuncs.com/library/otter-tools/" + rel); };
 
-      /* 物理活水波浪 Canvas */
+      /* 物理活水波浪 + 上升气泡粒子 Canvas */
       var STATES = {
-        calm: { w: [95, 201, 232], lv: 0.14, s: 0.8 },
-        busy: { w: [255, 170, 90], lv: 0.17, s: 2.3 },
-        alarm: { w: [255, 120, 120], lv: 0.21, s: 1.7 },
-        full: { w: [120, 196, 232], lv: 0.30, s: 1.0 },
-        light: { w: [255, 160, 90], lv: 0.12, s: 0.9 }
+        calm: { w: [95, 201, 232], b: [255, 138, 61], lv: 0.16, s: 0.8 },
+        busy: { w: [255, 170, 90], b: [255, 194, 61], lv: 0.20, s: 2.3 },
+        alarm: { w: [255, 110, 110], b: [255, 138, 61], lv: 0.24, s: 1.8 },
+        full: { w: [120, 196, 232], b: [155, 139, 232], lv: 0.34, s: 1.0 },
+        light: { w: [255, 168, 96], b: [95, 201, 232], lv: 0.14, s: 0.9 }
       };
       var cv = document.getElementById("ambient"), cx = cv && cv.getContext("2d");
-      var W = 0, H = 0, clock = 0, last = 0, curState = "calm";
-      var cur = { w: [95, 201, 232], lv: 0.14, s: 0.8 };
+      var W = 0, H = 0, clock = 0, last = 0, curState = "calm", mx = 0.5, my = 0.5;
+      var cur = { w: [95, 201, 232], b: [255, 138, 61], lv: 0.16, s: 0.8 };
+      var bubbles = [];
+      for (var bi = 0; bi < 28; bi++) {
+        bubbles.push({
+          x: Math.random(),
+          y: Math.random(),
+          r: 1.8 + Math.random() * 4.2,
+          vy: 0.025 + Math.random() * 0.045,
+          drift: 0.4 + Math.random() * 1.1,
+          phase: Math.random() * Math.PI * 2,
+          a: 0.18 + Math.random() * 0.38
+        });
+      }
+      function spawnBurst(n) {
+        if (reduce) return;
+        for (var i = 0; i < n; i++) {
+          bubbles.push({
+            x: 0.2 + Math.random() * 0.6,
+            y: 0.85 + Math.random() * 0.14,
+            r: 2.4 + Math.random() * 4.6,
+            vy: 0.08 + Math.random() * 0.09,
+            drift: 0.8 + Math.random() * 1.4,
+            phase: Math.random() * Math.PI * 2,
+            a: 0.55,
+            temp: true
+          });
+        }
+        if (bubbles.length > 64) bubbles.splice(28, bubbles.length - 64);
+      }
       function resize() { if (!cv) return; W = cv.width = innerWidth; H = cv.height = innerHeight; }
-      function draw(snap) {
+      function draw(snap, dt) {
         if (!cx) return;
-        var t = STATES[curState] || STATES.calm, k = snap ? 1 : 0.04;
-        for (var j = 0; j < 3; j++) cur.w[j] += (t.w[j] - cur.w[j]) * k;
+        var t = STATES[curState] || STATES.calm, k = snap ? 1 : 0.045;
+        for (var j = 0; j < 3; j++) {
+          cur.w[j] += (t.w[j] - cur.w[j]) * k;
+          cur.b[j] += (t.b[j] - cur.b[j]) * k;
+        }
         cur.lv += (t.lv - cur.lv) * k;
         cur.s += (t.s - cur.s) * k;
         cx.fillStyle = "#0b0a12";
         cx.fillRect(0, 0, W, H);
+
+        var R = Math.max(W, H) * 0.55;
+        var gx1 = W * (0.22 + (mx - 0.5) * 0.06 + 0.08 * Math.sin(clock * 0.18));
+        var gy1 = H * (0.24 + (my - 0.5) * 0.05 + 0.06 * Math.cos(clock * 0.14));
+        var g1 = cx.createRadialGradient(gx1, gy1, 0, gx1, gy1, R);
+        g1.addColorStop(0, "rgba(" + (cur.b[0] | 0) + "," + (cur.b[1] | 0) + "," + (cur.b[2] | 0) + ",0.14)");
+        g1.addColorStop(1, "rgba(0,0,0,0)");
+        cx.fillStyle = g1;
+        cx.fillRect(0, 0, W, H);
+
+        var gx2 = W * (0.78 - (mx - 0.5) * 0.05 + 0.08 * Math.cos(clock * 0.15));
+        var gy2 = H * (0.72 - (my - 0.5) * 0.04 + 0.06 * Math.sin(clock * 0.12));
+        var g2 = cx.createRadialGradient(gx2, gy2, 0, gx2, gy2, R * 0.85);
+        g2.addColorStop(0, "rgba(" + (cur.w[0] | 0) + "," + (cur.w[1] | 0) + "," + (cur.w[2] | 0) + ",0.12)");
+        g2.addColorStop(1, "rgba(0,0,0,0)");
+        cx.fillStyle = g2;
+        cx.fillRect(0, 0, W, H);
+
         var base = H * (1 - cur.lv);
-        for (var layer = 0; layer < 2; layer++) {
+        for (var layer = 0; layer < 3; layer++) {
           cx.beginPath();
           cx.moveTo(0, H);
           for (var x = 0; x <= W; x += 24) {
-            var y = base + layer * 14 + Math.sin((x / W) * 6 + clock * cur.s + layer * 1.4) * 8;
+            var y = base + layer * 13 + Math.sin((x / W) * (5 + layer) + clock * cur.s + layer * 1.4) * (8 + layer * 2);
             cx.lineTo(x, y);
           }
           cx.lineTo(W, H);
           cx.closePath();
-          cx.fillStyle = "rgba(" + (cur.w[0] | 0) + "," + (cur.w[1] | 0) + "," + (cur.w[2] | 0) + "," + (layer === 0 ? 0.085 : 0.05) + ")";
+          cx.fillStyle = "rgba(" + (cur.w[0] | 0) + "," + (cur.w[1] | 0) + "," + (cur.w[2] | 0) + "," + (layer === 0 ? 0.095 : layer === 1 ? 0.055 : 0.03) + ")";
           cx.fill();
+        }
+
+        if (!reduce) {
+          for (var i = bubbles.length - 1; i >= 0; i--) {
+            var b = bubbles[i];
+            b.y -= b.vy * cur.s * dt;
+            if (b.y < -0.05) {
+              if (b.temp) { bubbles.splice(i, 1); continue; }
+              b.y = 1.04;
+              b.x = Math.random();
+            }
+            var px = b.x * W + Math.sin(clock * b.drift + b.phase) * 14;
+            var py = b.y * H;
+            cx.beginPath();
+            cx.arc(px, py, b.r, 0, Math.PI * 2);
+            cx.strokeStyle = "rgba(" + (cur.w[0] | 0) + "," + (cur.w[1] | 0) + "," + (cur.w[2] | 0) + "," + b.a + ")";
+            cx.lineWidth = 1;
+            cx.stroke();
+            cx.beginPath();
+            cx.arc(px - b.r * 0.3, py - b.r * 0.3, Math.max(0.8, b.r * 0.24), 0, Math.PI * 2);
+            cx.fillStyle = "rgba(255,255,255," + (b.a * 0.8) + ")";
+            cx.fill();
+          }
         }
       }
       function tick(ts) {
         if (!last) last = ts;
-        clock += Math.min(0.05, (ts - last) / 1000);
+        var dt = Math.min(0.05, (ts - last) / 1000);
         last = ts;
-        draw(false);
+        clock += dt;
+        draw(false, dt);
         requestAnimationFrame(tick);
       }
+      if (!reduce) addEventListener("mousemove", function (e) { mx = e.clientX / innerWidth; my = e.clientY / innerHeight; }, { passive: true });
       if (cv && cx) {
         resize();
         addEventListener("resize", resize, { passive: true });
-        if (reduce) draw(true); else requestAnimationFrame(tick);
+        if (reduce) draw(true, 0); else requestAnimationFrame(tick);
       }
 
+      /* 3D 视差卡片倾斜 + 高光 */
+      function bindTilt(el, maxX, maxY) {
+        if (!el || reduce) return;
+        el.addEventListener("mousemove", function (e) {
+          var r = el.getBoundingClientRect();
+          var dx = (e.clientX - r.left) / r.width - 0.5;
+          var dy = (e.clientY - r.top) / r.height - 0.5;
+          el.style.setProperty("--rx", (-dy * maxX).toFixed(2) + "deg");
+          el.style.setProperty("--ry", (dx * maxY).toFixed(2) + "deg");
+          el.style.setProperty("--mx", ((dx + 0.5) * 100).toFixed(1) + "%");
+          el.style.setProperty("--my", ((dy + 0.5) * 100).toFixed(1) + "%");
+        });
+        el.addEventListener("mouseleave", function () {
+          el.style.setProperty("--rx", "0deg");
+          el.style.setProperty("--ry", "0deg");
+        });
+      }
+      bindTilt(document.getElementById("hero-tilt"), 4.2, 5.2);
+      document.querySelectorAll(".mood, .dl-card").forEach(function (el) { bindTilt(el, 5, 6); });
+
       var WATERS = {
-        calm: ["shots/home-dark.webp", "morning", "水面清澈 · 电脑状态平稳", "磁盘、内存、CPU 都安安静静地浮在水面上。"],
-        busy: ["shots/home-busy.webp", "work", "波纹加快 · 处理器正在忙", "正在编译或渲染吧？我在旁边帮你盯着水温。"],
-        alarm: ["shots/home-alarm.webp", "sweat", "内存一下子紧了 · 建议释放", "水面泛红提醒啦，点一下就能安全腾出内存。"],
-        full: ["shots/home-full.webp", "bath", "磁盘水位偏高 · 可清理缓存", "扫描完先给你看明细，删完先进废纸篓。"],
-        light: ["shots/home-light.webp", "calm", "日间模式 · 浅色水面", "跟随系统浅色外观，白天看也清清楚楚。"]
+        calm: ["shots/home-dark.webp?v=2", "morning", "水面清澈 · 电脑状态平稳", "磁盘、内存、CPU 都安安静静地浮在水面上。"],
+        busy: ["shots/home-busy.webp?v=2", "focus", "波纹加快 · 处理器正在忙", "正在编译或渲染吧？我在旁边帮你盯着水温。"],
+        alarm: ["shots/home-alarm.webp?v=2", "sweat", "内存一下子紧了 · 建议释放", "水面泛红提醒啦，点一下就能安全腾出内存。"],
+        full: ["shots/home-full.webp?v=2", "bath", "磁盘水位偏高 · 可清理缓存", "扫描完先给你看明细，删完先进废纸篓。"],
+        light: ["shots/home-light.webp?v=2", "calm", "日间模式 · 浅色水面", "跟随系统浅色外观，白天看也清清楚楚。"]
       };
       var heroImg = document.getElementById("hero-stage"), hostFace = document.getElementById("host-face"), hostTitle = document.getElementById("host-title"), hostSay = document.getElementById("host-say");
       hostFace.src = exprUrl("morning");
 
+      function setWater(key) {
+        var w = WATERS[key];
+        if (!w) return;
+        curState = key;
+        document.querySelectorAll(".theme-seg button[data-water]").forEach(function (b) { b.classList.toggle("on", b.dataset.water === key); });
+        heroImg.src = mediaUrl(w[0]);
+        hostFace.src = exprUrl(w[1]);
+        hostTitle.textContent = w[2];
+        hostSay.textContent = w[3];
+        if (window.gsap && !reduce) gsap.fromTo(heroImg, { opacity: 0.72, scale: 0.99 }, { opacity: 1, scale: 1, duration: 0.28, ease: "power3.out" });
+      }
       document.querySelectorAll(".theme-seg button[data-water]").forEach(function (btn) {
-        btn.addEventListener("click", function () {
-          var key = btn.dataset.water, w = WATERS[key];
-          if (!w) return;
-          curState = key;
-          document.querySelectorAll(".theme-seg button").forEach(function (b) { b.classList.remove("on"); });
-          btn.classList.add("on");
-          heroImg.src = mediaUrl(w[0]);
-          hostFace.src = exprUrl(w[1]);
-          hostTitle.textContent = w[2];
-          hostSay.textContent = w[3];
-        });
+        btn.addEventListener("click", function () { setWater(btn.dataset.water); });
+      });
+
+      var pebbleCount = 14, pebbleEl = document.getElementById("pebble-count");
+      document.getElementById("care-btn").addEventListener("click", function () {
+        setWater("calm");
+        spawnBurst(18);
+        pebbleCount += 1;
+        if (pebbleEl) pebbleEl.textContent = String(pebbleCount);
+        hostFace.src = exprUrl("bath");
+        hostTitle.textContent = "刚清掉 12.4 GB · 已移入废纸篓";
+        hostSay.textContent = "石头罐又多了一颗小石子，水面清澈见底！";
+        if (window.gsap && !reduce) {
+          gsap.fromTo(hostFace, { scale: 0.84, rotate: -8 }, { scale: 1, rotate: 0, duration: 0.34, ease: "back.out(2)" });
+        }
       });
 
       var POKES = [
@@ -489,11 +646,11 @@
       });
 
       var SHOTS = {
-        junk: ["shots/junk-dark.webp", "极速垃圾扫描与安全清理", "应用残留、Xcode 缓存与无用语言包分类清晰，默认先进废纸篓，随时可放回。"],
-        mem: ["shots/mem-dark.webp", "内存压力与大户进程", "实时监控内存压缩与交换空间，找出高占用进程并安全释放。"],
-        perm: ["shots/perm-dark.webp", "隐私权限与开机自启检查", "集中查看系统敏感权限授权与自启项目。"],
-        quick: ["shots/quick-dark.webp", "8 个顺手的生活小工具", "定时休眠、Wi-Fi 分享、截图识字 OCR、擦屏幕与实时网速测试。"],
-        tray: ["shots/tray-dark.webp", "菜单栏与系统托盘卡片", "点击菜单栏图标即可查看健康分、网速与内存水位。"]
+        junk: ["shots/junk-dark.webp?v=2", "极速垃圾扫描与安全清理", "应用残留、Xcode 缓存与无用语言包分类清晰，默认先进废纸篓，随时可放回。"],
+        mem: ["shots/mem-dark.webp?v=2", "内存压力与大户进程", "实时监控内存压缩与交换空间，找出高占用进程并安全释放。"],
+        perm: ["shots/perm-dark.webp?v=2", "隐私权限与开机自启检查", "集中查看系统敏感权限授权与自启项目。"],
+        quick: ["shots/quick-dark.webp?v=2", "8 个顺手的生活小工具", "定时休眠、Wi-Fi 分享、截图识字 OCR、擦屏幕与实时网速测试。"],
+        tray: ["shots/tray-dark.webp?v=2", "菜单栏与系统托盘卡片", "点击菜单栏图标即可查看健康分、网速与内存水位。"]
       };
       var shotImg = document.getElementById("shot-img"), shotTitle = document.getElementById("shot-title"), shotDesc = document.getElementById("shot-desc");
       document.querySelectorAll(".tab[data-shot]").forEach(function (tab) {
@@ -505,6 +662,7 @@
           shotImg.src = mediaUrl(s[0]);
           shotTitle.textContent = s[1];
           shotDesc.textContent = s[2];
+          if (window.gsap && !reduce) gsap.fromTo(shotImg, { opacity: 0.72, scale: 0.99 }, { opacity: 1, scale: 1, duration: 0.25, ease: "power3.out" });
         });
       });
 
@@ -517,9 +675,10 @@
       if (cmp) {
         var dragging = false;
         var upd = function (x) { var r = cmp.getBoundingClientRect(); setCmp(((x - r.left) / r.width) * 100); };
-        cmp.addEventListener("pointerdown", function (e) { dragging = true; cmp.setPointerCapture(e.pointerId); upd(e.clientX); });
+        cmp.addEventListener("pointerdown", function (e) { dragging = true; cmp.classList.add("dragging"); cmp.setPointerCapture(e.pointerId); upd(e.clientX); });
         cmp.addEventListener("pointermove", function (e) { if (dragging) upd(e.clientX); });
-        cmp.addEventListener("pointerup", function () { dragging = false; });
+        cmp.addEventListener("pointerup", function () { dragging = false; cmp.classList.remove("dragging"); });
+        cmp.addEventListener("pointercancel", function () { dragging = false; cmp.classList.remove("dragging"); });
         setCmp(52);
       }
 
