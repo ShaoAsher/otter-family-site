@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "updated": "2026-12-02",
+  "updated": "2026-12-03",
   "family": {
     "name": "水獭家族",
     "en": "Otter Family",
@@ -20,7 +20,7 @@
       "page": "https://github.com/ShaoAsher/otter-family-site/releases/tag/{app}-v{version}"
     },
     "libraryVersion": "3.1.0",
-    "libraryBuild": "27",
+    "libraryBuild": "29",
     "library": "https://otter.oss-cn-beijing.aliyuncs.com/library/"
   },
   "apps": {
