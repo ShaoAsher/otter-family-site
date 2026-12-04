@@ -4,12 +4,12 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>水獭家族 · 同一只小獭，住在四款安静的工具里</title>
+  <title>水獭家族 · 同一只小獭，住在三款安静的工具里</title>
   <meta name="description"
-    content="水獭家族：水獭游时（游戏时间记录）、水獭工具（电脑管家）、水獭 Git（Git 客户端）、水獭连接（网络代理与安全隧道）。专业功能用它们本来的名字，情绪交给同一只小獭：120 个表情跟着真实场景走。开箱即用，数据优先留在本机。" />
+    content="水獭家族：水獭游时（游戏时间记录）、水獭工具（电脑管家）、水獭 Git（Git 客户端）。专业功能用它们本来的名字，情绪交给同一只小獭：120 个表情跟着真实场景走。开箱即用，数据优先留在本机。" />
   <meta name="theme-color" content="#0C0B12" />
-  <meta property="og:title" content="水獭家族 · 同一只小獭，住在四款安静的工具里" />
-  <meta property="og:description" content="水獭游时 · 水獭工具 · 水獭 Git · 水獭连接。同一套原生设计语言与 120 个小獭表情。" />
+  <meta property="og:title" content="水獭家族 · 同一只小獭，住在三款安静的工具里" />
+  <meta property="og:description" content="水獭游时 · 水獭工具 · 水獭 Git。同一套原生设计语言与 120 个小獭表情。" />
   <meta property="og:image" content="https://otter.oss-cn-beijing.aliyuncs.com/library/otter-git/icon.png" />
   <meta property="og:url" content="https://otter.appshaw.cn/" />
   <meta property="og:type" content="website" />
@@ -31,7 +31,7 @@
       --tl: #ff8a3d;
       --git: #ffc23d;
       --lk: #2fd39a;
-      --active: var(--lk);
+      --active: var(--git);
       --r: 14px;
       --r-lg: 22px;
       --wrap: 1180px;
@@ -200,8 +200,8 @@
     .sec-head h2 { margin: 10px 0 0; color: var(--ink); font-family: var(--display); font-size: clamp(26px, 3.2vw, 36px); line-height: 1.2; letter-spacing: -.015em; }
     .sec-head p { margin: 0; max-width: 460px; font-size: 14.5px; color: var(--mute); }
 
-    /* ── 第二屏：2x2 旗舰 Bento 成员矩阵 ── */
-    .members { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; }
+    /* ── 第二屏：三列旗舰 Bento 成员矩阵 ── */
+    .members { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; }
     .member[hidden] { display: none !important; }
     .member {
       position: relative; isolation: isolate;
@@ -339,36 +339,35 @@
       <div class="wrap hero-grid">
         <div>
           <div class="eyebrow hero-in">Otter Family · Studio</div>
-          <h1 class="hero-in">同一只小獭，<br />住在四款安静的工具里。</h1>
+          <h1 class="hero-in">同一只小獭，<br />住在三款安静的工具里。</h1>
           <p class="lead hero-in">专业能力交给各自的底层引擎，情绪与陪伴交给同一只 120 表情的小水獭。克制、原生手感、数据优先留在你自己的设备上。</p>
 
           <div class="dock hero-in" role="tablist" aria-label="切换家族成员">
-            <button type="button" class="dock-btn on" data-pick="otterlink" style="--dc: var(--lk)"><i></i>水獭连接</button>
-            <button type="button" class="dock-btn" data-pick="ottergit" style="--dc: var(--git)"><i></i>水獭 Git</button>
+            <button type="button" class="dock-btn on" data-pick="ottergit" style="--dc: var(--git)"><i></i>水獭 Git</button>
             <button type="button" class="dock-btn" data-pick="ottertools" style="--dc: var(--tl)"><i></i>水獭工具</button>
             <button type="button" class="dock-btn" data-pick="gametime" style="--dc: var(--gt)"><i></i>水獭游时</button>
           </div>
 
           <div class="hero-acts hero-in">
-            <a class="btn btn-solid" id="hero-visit" href="otter-link/">进入水獭连接官网</a>
+            <a class="btn btn-solid" id="hero-visit" href="otter-git/">进入水獭 Git 官网</a>
             <a class="btn" id="hero-sub" href="#members">浏览全部成员</a>
           </div>
-          <p class="hero-note hero-in" id="hero-note">macOS Apple Silicon &amp; iOS · 内置 sing-box 内核开箱即用</p>
+          <p class="hero-note hero-in" id="hero-note">macOS &amp; Windows · Commit Graph、并排 Diff 与三方合并</p>
         </div>
 
         <div class="stage-shell hero-in" id="stage-shell">
           <div class="stage-head">
-            <div class="stage-title" id="stage-title">OTTERLINK <span>· 连接主舞台</span></div>
+            <div class="stage-title" id="stage-title">OTTERGIT <span>· 提交图谱</span></div>
             <div class="stage-dots" aria-hidden="true"><b></b><b></b><b></b></div>
           </div>
           <div class="stage-view">
-            <img id="stage-img" src="https://otter.oss-cn-beijing.aliyuncs.com/library/otter-link/shots/night-stage.webp?v=3" alt="产品实机界面预览" width="1180" height="760" />
+            <img id="stage-img" src="https://otter.oss-cn-beijing.aliyuncs.com/library/otter-git/shots/history-dark.webp?v=3" alt="水獭 Git 历史图谱截图" width="1180" height="760" />
           </div>
           <button type="button" class="otter-host" id="otter-host" aria-label="戳一下小獭">
-            <img id="host-face" src="https://otter.oss-cn-beijing.aliyuncs.com/library/expr/still/270/calm.webp" alt="小獭" width="44" height="44" />
+            <img id="host-face" src="https://otter.oss-cn-beijing.aliyuncs.com/library/expr/still/270/cheer.webp" alt="小獭" width="44" height="44" />
             <div class="otter-host-text">
-              <strong id="host-app">水獭连接 · 隧道平稳</strong>
-              <span id="host-say">通道稳着呢，我帮你盯着延迟和分流规则。</span>
+              <strong id="host-app">水獭 Git · 仓库干净</strong>
+              <span id="host-say">分支泳道清清楚楚，提交完记得按时吃饭。</span>
             </div>
             <span class="otter-poke">戳一下</span>
           </button>
@@ -387,33 +386,6 @@
         </div>
 
         <div class="members">
-          <article class="member m-lk" id="otterlink" data-app="otterlink">
-            <div class="m-shot">
-              <img src="https://otter.oss-cn-beijing.aliyuncs.com/library/otter-link/shots/night-stage.webp?v=3" alt="水獭连接界面" loading="lazy" />
-              <span class="tag-from">你从这里来</span>
-            </div>
-            <div class="m-body">
-              <div class="m-top">
-                <img src="https://otter.oss-cn-beijing.aliyuncs.com/library/otter-link/icon.png" alt="水獭连接图标" width="48" height="48" loading="lazy" />
-                <div>
-                  <h3>水獭连接<small>OtterLink</small></h3>
-                </div>
-              </div>
-              <p class="m-slogan">一键连通，网络交给我看着。</p>
-              <ul class="meta">
-                <li class="st" data-ver="full">—</li>
-                <li>macOS</li>
-                <li>iOS</li>
-              </ul>
-              <p class="m-desc">内置 sing-box 内核的个人网络代理与安全隧道控制台。支持节点并发测速、双栈 TUN 防泄漏与 Genkit AI 诊断排障。</p>
-              <p class="say"><img src="https://otter.oss-cn-beijing.aliyuncs.com/library/expr/still/270/calm.webp" data-face="calm" alt="" width="34" height="34" loading="lazy" />通道稳着呢，我帮你盯着延迟和规则。</p>
-              <div class="acts">
-                <a class="btn btn-solid" href="otter-link/">访问官网</a>
-                <a class="btn" data-dl="macos" href="#">下载 macOS</a>
-              </div>
-            </div>
-          </article>
-
           <article class="member m-git" id="ottergit" data-app="ottergit">
             <div class="m-shot">
               <img src="https://otter.oss-cn-beijing.aliyuncs.com/library/otter-git/shots/history-dark.webp?v=3" alt="水獭 Git 界面" loading="lazy" />
@@ -525,12 +497,6 @@
             <strong>今天的第一次提交。</strong>
             <p>结果页的主按钮就是推送。</p>
           </li>
-          <li class="mo m-lk">
-            <div class="top"><time>14:00</time><span class="app">水獭连接</span></div>
-            <img data-face="calm" src="https://otter.oss-cn-beijing.aliyuncs.com/library/expr/still/270/calm.webp" alt="平静" width="104" height="104" loading="lazy" />
-            <strong>通道已切换至低延迟节点。</strong>
-            <p>AI 帮你核对过直连与分流规则。</p>
-          </li>
           <li class="mo m-tl">
             <div class="top"><time>16:00</time><span class="app">水獭工具</span></div>
             <img data-face="bath" src="https://otter.oss-cn-beijing.aliyuncs.com/library/expr/still/270/bath.webp" alt="洗干净" width="104" height="104" loading="lazy" />
@@ -549,12 +515,6 @@
             <strong>这么晚还在写？</strong>
             <p>陪你写完最后一行，再催你去睡。</p>
           </li>
-          <li class="mo m-lk">
-            <div class="top"><time>01:30</time><span class="app">水獭连接</span></div>
-            <img data-face="sleepy" src="https://otter.oss-cn-beijing.aliyuncs.com/library/expr/still/270/sleepy.webp" alt="犯困" width="104" height="104" loading="lazy" />
-            <strong>夜深了，隧道还稳稳挂着。</strong>
-            <p>后台安静守护，不弹出打扰。</p>
-          </li>
         </ol>
       </div>
     </section>
@@ -566,7 +526,7 @@
             <div class="eyebrow">Principles</div>
             <h2 id="traits-title">一家人的设计约定。</h2>
           </div>
-          <p>无论桌面还是移动，无论工具或连接，四款产品共同遵守的工程与体验底线。</p>
+          <p>无论桌面还是移动，三款产品共同遵守的工程与体验底线。</p>
         </div>
 
         <div class="ledger">
@@ -583,12 +543,12 @@
           <div class="trait">
             <span class="trait-no">03 · 隐私</span>
             <strong>数据优先留在本地</strong>
-            <p>配置、记录、节点和会话都存在你自己的设备上；AI 能力按需触发，用你自己的密钥。</p>
+            <p>配置、记录和会话都存在你自己的设备上；AI 能力按需触发，用你自己的密钥。</p>
           </div>
           <div class="trait">
             <span class="trait-no">04 · 安全</span>
             <strong>动手之前先问你</strong>
-            <p>删除文件、强推分支、修改分流规则这类不可逆或影响全局的操作，小獭一定先弹确认。</p>
+            <p>删除文件、强推分支、清理缓存这类不可逆或影响全局的操作，小獭一定先弹确认。</p>
           </div>
           <div class="trait">
             <span class="trait-no">05 · 一致</span>
@@ -614,7 +574,6 @@
       <span>© 2026 水獭家族 · Asher_Shao</span>
       <a href="https://beian.miit.gov.cn/" target="_blank" rel="noopener">浙ICP备2026105226号-1</a>
       <nav aria-label="成员官网">
-        <a href="otter-link/">水獭连接</a>
         <a href="otter-git/">水獭 Git</a>
         <a href="otter-tools/">水獭工具</a>
         <a href="otter-gametime/">水獭游时</a>
@@ -633,24 +592,6 @@
       onScroll();
 
       var APPS = {
-        otterlink: {
-          color: "var(--lk)",
-          rgb: [47, 211, 154],
-          head: "OTTERLINK · 连接主舞台",
-          shot: "https://otter.oss-cn-beijing.aliyuncs.com/library/otter-link/shots/night-stage.webp?v=3",
-          alt: "水獭连接主舞台截图",
-          visit: "otter-link/",
-          visitText: "进入水獭连接官网",
-          note: "macOS Apple Silicon & iOS · 内置 sing-box 内核开箱即用",
-          hostTitle: "水獭连接 · 隧道平稳",
-          hostSay: "通道稳着呢，我帮你盯着延迟和分流规则。",
-          face: "calm",
-          pokes: [
-            ["cheer", "刚刚测完速，当前节点绿灯满格！"],
-            ["think", "想加直连规则？直接跟小獭说就行。"],
-            ["calm", "通道稳着呢，我帮你盯着延迟和分流规则。"]
-          ]
-        },
         ottergit: {
           color: "var(--git)",
           rgb: [255, 194, 61],
@@ -709,15 +650,15 @@
 
       var reduceMotion = matchMedia("(prefers-reduced-motion: reduce)").matches;
       var exprDir = reduceMotion ? "/still/270/" : "/anim/270/";
-      var currentKey = "otterlink";
+      var currentKey = "ottergit";
       var pokeIndex = 0;
 
       /* 反应式环境光 Canvas */
       var cv = document.getElementById("ambient");
       var cx = cv ? cv.getContext("2d") : null;
       var W = 0, H = 0, clock = 0, last = 0;
-      var curRgb = [47, 211, 154];
-      var targetRgb = [47, 211, 154];
+      var curRgb = [255, 194, 61];
+      var targetRgb = [255, 194, 61];
       function resizeCv() {
         if (!cv) return;
         W = cv.width = window.innerWidth;
@@ -828,12 +769,12 @@
         }
       });
 
-      /* ?from=gametime|ottertools|ottergit|otterlink 联动舞台与卡片高亮 */
+      /* ?from=gametime|ottertools|ottergit 联动舞台与卡片高亮 */
       var from = new URLSearchParams(location.search).get("from");
       var card = from && document.querySelector('.member[data-app="' + from + '"]');
       if (card) card.classList.add("from");
       if (from && APPS[from]) selectApp(from, false);
-      else selectApp("otterlink", false);
+      else selectApp("ottergit", false);
 
       /* 时间轴左右步进 */
       var moments = document.getElementById("moments");

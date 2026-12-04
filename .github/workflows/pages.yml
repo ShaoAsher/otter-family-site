@@ -21,7 +21,7 @@ jobs:
       name: github-pages
       url: ${{ steps.deploy.outputs.page_url }}
     env:
-      WEB: index.html family.json shared otter-git otter-tools otter-gametime otter-link
+      WEB: index.html family.json shared otter-git otter-tools otter-gametime
     steps:
       - uses: actions/checkout@v4
         with:
@@ -33,7 +33,6 @@ jobs:
             /otter-git/
             /otter-tools/
             /otter-gametime/
-            /otter-link/
 
       - name: 收集网页
         run: |
