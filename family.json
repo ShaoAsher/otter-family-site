@@ -242,20 +242,21 @@
       "name": "水獭连接",
       "en": "OtterLink",
       "from": "otterlink",
+      "hidden": true,
       "platforms": [
         "macos",
         "ios"
       ],
-      "site": "https://otter.appshaw.cn/otter-link/",
+      "site": "https://shaoasher.github.io/otter-link/",
       "demo": null,
       "icon": "https://otter.oss-cn-beijing.aliyuncs.com/library/otter-link/icon.png",
       "colors": [
         "#0B8F6A",
         "#2FD39A"
       ],
-      "latest": "2.0.3",
+      "latest": "2.0.4",
       "download": {
-        "version": "2.0.3",
+        "version": "2.0.4",
         "files": {
           "macos": "OtterLink-macos-arm64.dmg",
           "macos_zip": "OtterLink-macos-arm64.zip"
