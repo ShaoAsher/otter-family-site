@@ -236,7 +236,7 @@ if [[ -x "$BIN" ]]; then
   echo "==> 可执行文件 OK: Contents/MacOS/${APP_NAME}"
 else
   # Flutter 有时用 PRODUCT_NAME 作为二进制名
-  FOUND="$(find "$STAGE_APP/Contents/MacOS" -type f -perm +111 | head -1 || true)"
+  FOUND="$(find "$STAGE_APP/Contents/MacOS" -type f -perm -111 | head -1 || true)"
   echo "==> 可执行文件: ${FOUND:-未找到}"
 fi
 

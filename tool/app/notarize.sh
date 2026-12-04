@@ -135,13 +135,15 @@ sign_app() {
   done < <(find "$app/Contents" -name '*.app' -type d -print0 2>/dev/null)
 
   # 签 Contents/MacOS 与 Contents/Helpers 下全部可执行文件（含内置内核如 sing-box）
+  # 用 -perm -111（macOS 自带 find 与 toybox find 都支持）。勿用旧写法 -perm +111：
+  # toybox find 会报 bad mode，而这里的 2>/dev/null 会把报错吞掉，导致内核漏签、公证被拒。
   while IFS= read -r -d '' f; do
     codesign --force --options runtime "$TS_FLAG" --sign "$SIGN_IDENTITY" "$f"
-  done < <(find "$app/Contents/MacOS" -type f -perm +111 -print0 2>/dev/null)
+  done < <(find "$app/Contents/MacOS" -type f -perm -111 -print0 2>/dev/null)
   if [[ -d "$app/Contents/Helpers" ]]; then
     while IFS= read -r -d '' f; do
       codesign --force --options runtime "$TS_FLAG" --sign "$SIGN_IDENTITY" "$f"
-    done < <(find "$app/Contents/Helpers" -type f -perm +111 -print0 2>/dev/null)
+    done < <(find "$app/Contents/Helpers" -type f -perm -111 -print0 2>/dev/null)
   fi
 
   echo "==> 签名主应用 (hardened runtime + entitlements)"
