@@ -310,9 +310,9 @@
         "#FA5A1E",
         "#FFB04A"
       ],
-      "latest": "3.2.3",
+      "latest": "3.2.4",
       "download": {
-        "version": "3.2.3",
+        "version": "3.2.4",
         "files": {
           "macos": "OtterTools-macos-arm64.dmg",
           "macos_zip": "OtterTools-macos-arm64.zip",
@@ -321,6 +321,12 @@
         }
       },
       "changelog": [
+        {
+          "version": "3.2.4",
+          "date": "2026-12-05",
+          "zh": "修复 macOS 卸载残留扫描误报系统目录、开发缓存、输入法与应用别名目录的问题，收紧启动代理残留校验并仅默认勾选高把握项；修复孤儿容器扫描误判应用扩展容器。",
+          "en": "Fixed macOS uninstall leftover scanner false positives on system folders, dev caches, input methods, and app alias directories; validated dangling launch agent targets, restricted auto-selection to high-confidence items, and fixed orphan container extension matching."
+        },
         {
           "version": "3.2.3",
           "date": "2026-12-03",
